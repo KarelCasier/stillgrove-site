@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wordstrand — Stillgrove</title>
+<meta name="description" content="A word-association game for Android. Follow connected clues, one word at a time. No ads or timers.">
+<meta name="theme-color" content="#131a15">
+<link rel="canonical" href="https://stillgrove.dev/wordstrand/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:Inter;src:url('/assets/fonts/inter-latin.woff2') format('woff2');font-weight:400 500;font-display:swap}
+*{box-sizing:border-box}
+body{margin:auto;padding:clamp(1.25rem,5vw,3rem);max-width:64rem;min-height:100svh;display:grid;grid-template-rows:auto 1fr auto;background:#131a15;color:#e7e3d6;font:1rem/1.55 Inter,system-ui,sans-serif}
+header,footer{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}
+header img{display:block;width:8rem;height:auto}
+a,summary{color:inherit;text-underline-offset:.23em}
+a:focus-visible,summary:focus-visible{outline:2px solid #e7e3d6;outline-offset:.4rem}
+main{text-align:center;align-self:center;padding:clamp(2rem,6vh,5rem) 0}
+h1{margin:0;font:400 clamp(2.85rem,11vw,6.5rem)/1.1 Georgia,serif;letter-spacing:-.05em}
+p{margin:.85rem auto 0;max-width:27rem;text-wrap:balance}
+details{margin:clamp(2rem,6vh,4rem) auto;max-width:32rem}
+summary{display:block;cursor:pointer}
+summary::-webkit-details-marker{display:none}
+.words{display:flex;align-items:center;font-size:clamp(.76rem,3.6vw,1.16rem);letter-spacing:.09em;font-weight:500}
+.words span{width:28%;padding:.75em 0;border-radius:.49em;background:#accfba;color:#131a15}
+.words i{height:2px;flex:1;background:#accfba}
+.words .missing{color:#e7e3d6;background:none;outline:2px solid #accfba;outline-offset:-2px}
+details[open] .missing,.answer{display:none}
+details[open] .answer{display:block;background:#f4c381}
+.prompt,footer{color:#becabe;font-size:.9rem}
+.prompt{display:block;margin:1em auto 0}
+details[open] .prompt{display:none}
+.play{display:inline-block;background:#e7e3d6;color:#131a15;padding:.84rem 1.65rem;border-radius:2rem;font-weight:500;text-decoration:none}
+.play:hover{background:#accfba}
+footer{border-top:1px solid #35433a;padding-top:1.4rem}
+</style>
+</head>
+<body>
+<header><a href="/" aria-label="Stillgrove home"><img src="/brand/stillgrove-horizontal-on-dark.svg" alt="Stillgrove" width="156" height="39"></a></header>
+<main>
+<h1>Wordstrand</h1>
+<p>Find the word that joins two clues. Each answer opens another path across the board.</p>
+<details>
+<summary>
+<span class="words"><span>STAR</span><i></i><span class="missing" aria-label="Four letters">_ _ _ _</span><span class="answer">FISH</span><i></i><span>BOWL</span></span>
+<span class="prompt">Which four letters fit? Tap to reveal.</span>
+</summary>
+<p>Starfish. Fishbowl. One word connects both.</p>
+</details>
+<a class="play" href="https://play.google.com/store/apps/details?id=com.stillgrove.wordstrand">View on Google Play</a>
+<p class="prompt">Android · No ads · No timers</p>
+<p class="prompt">Access is limited to invited testers before launch.</p>
+</main>
+<footer><a href="/wordstrand/privacy/">Privacy and data deletion</a><a href="mailto:support@stillgrove.dev">Contact Stillgrove</a></footer>
+</body>
+</html>
