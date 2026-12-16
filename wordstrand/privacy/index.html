@@ -83,7 +83,7 @@ footer p{max-width:68ch;margin:0 auto}
 </header>
 <main id="policy" tabindex="-1">
   <h1>Wordstrand privacy policy</h1>
-  <p class="updated">Last updated <time datetime="2026-12-14">14 December 2026</time></p>
+  <p class="updated">Last updated <time datetime="2026-12-15">15 December 2026</time></p>
   <div class="summary">
     <p><strong>Your progress and settings are saved on your device.</strong></p>
     <p>Wordstrand is made by Karel Casier, working as Stillgrove. This policy covers the Android game distributed through Google Play. There is no Wordstrand account or advertising.</p>
@@ -103,13 +103,15 @@ footer p{max-width:68ch;margin:0 auto}
   </nav>
   <section id="play-data" aria-labelledby="play-data-title">
     <h2 id="play-data-title">Progress and settings</h2>
-    <p>Wordstrand saves your progress and settings in the app's private storage. Android can back up or transfer these files, a summary for the Home screen and whether you've seen the reminder and review prompts. We cannot access your Android backup. Google Play handles purchase restoration separately.</p>
-    <p>The game checks your answers on your device. You can play downloaded and built-in puzzles offline.</p>
+    <p>Wordstrand saves your progress and settings in the app's private storage. Android can back up or transfer these files, a summary for the Home screen and whether you've seen the reminder and review prompts. We cannot access your Android backup. Complete access is restored separately through Google Play and our verification service.</p>
+    <p>The game checks your answers on your device. It can fetch the current Daily puzzles and catalog updates from our servers without sending your saved progress. You can play downloaded and built-in puzzles offline.</p>
   </section>
   <section id="purchases" aria-labelledby="purchases-title">
     <h2 id="purchases-title">Google Play purchases</h2>
     <p>Three worlds and the current week’s Daily puzzles are free. <strong>Wordstrand Complete</strong> is an optional, permanent purchase that unlocks all worlds, future worlds, extra ink styles, custom colours and the full Daily archive. Google handles payment under <a href="https://policies.google.com/privacy">its privacy policy</a>. Wordstrand never sees your card or bank details.</p>
-    <p>The app checks purchase records with Google Play and stores whether you own Complete so you can play offline. It does not save purchase tokens, order numbers or Google account details. A pending payment unlocks nothing until it completes. Tap <strong>Restore</strong> on the Complete screen to check your Play account again. The game sends no progress, guesses or settings to Google Play Billing.</p>
+    <p>When you buy or restore Complete, the game sends a Google Play purchase token, a random ID for this installation and the puzzle catalog version to Stillgrove’s verification service on Google Cloud over HTTPS. We use these details to confirm the purchase with Google Play, deliver the worlds and Daily archive, prevent misuse and process refunds. The game can check access again automatically when you return, using the token or a renewal credential.</p>
+    <p>Our service stores an encrypted copy of the purchase token so we can check it again with Google Play. It also stores the installation ID, purchase status, technical identifiers and timestamps. The game keeps an encrypted record of access on your device and can temporarily save an unverified token there to finish an interrupted purchase. These records and the downloaded Complete pack stay out of Android backup.</p>
+    <p>A pending payment unlocks nothing until it completes. Once verified and downloaded, Complete puzzles can be played offline. Tap <strong>Restore</strong> on the Complete screen to recover access with the same Play account. The game sends no progress, guesses or settings to Google Play Billing or to our purchase verification service.</p>
     <p>Google may show us order and buyer information through Play Console for purchase support and refunds. Play also processes technical diagnostics under <a href="https://policies.google.com/privacy">Google’s privacy policy</a>.</p>
   </section>
   <section aria-labelledby="permissions-title">
@@ -118,7 +120,7 @@ footer p{max-width:68ch;margin:0 auto}
     <ul>
       <li><strong>Vibration</strong> (<code>android.permission.VIBRATE</code>) gives a gentle tap when you type, solve a word or finish a board. It follows your phone's touch-feedback setting.</li>
       <li><strong>Google Play purchases</strong> (<code>com.android.vending.BILLING</code>) lets you buy and restore Wordstrand Complete.</li>
-      <li><strong>Internet and network state</strong> (<code>android.permission.INTERNET</code>, <code>android.permission.ACCESS_NETWORK_STATE</code>) support puzzle updates, play statistics, crash reports and Google Play billing. Downloaded and built-in puzzles work offline.</li>
+      <li><strong>Internet and network state</strong> (<code>android.permission.INTERNET</code>, <code>android.permission.ACCESS_NETWORK_STATE</code>) support puzzle updates, Complete verification and downloads, play statistics, crash reports and Google Play billing. Downloaded and built-in puzzles work offline.</li>
       <li><strong>Notifications and restart</strong> (<code>android.permission.POST_NOTIFICATIONS</code>, <code>android.permission.RECEIVE_BOOT_COMPLETED</code>) let your phone schedule the Daily reminder and restore it after a restart. The reminder is off by default. Android 13 and later can ask permission when you enable it. Reports can include your reminder setting. Play statistics can record whether you allowed notifications.</li>
     </ul>
     <p>Wordstrand does not ask for your location, contacts, files, camera or microphone.</p>
@@ -136,7 +138,7 @@ footer p{max-width:68ch;margin:0 auto}
     <p>We use <a href="https://www.gameanalytics.com/trust/privacy-notice">GameAnalytics</a> to see where players get stuck. Turn <strong>Play statistics</strong> off in Settings at any time.</p>
     <p>Wordstrand can report the letters of wrong or partly right guesses. In the version with the new save format, we limit this to three guesses per selected word on each visit to a board. Pausing or solving several links from the same word does not reset that limit. Earlier versions can report additional groups of up to three guesses for the same word if you pause and return or solve a linked word. Reports can include guesses for words left unsolved when you leave or switch apps.</p>
     <p>We keep only lowercase letters a to z, up to the length of the blank or 12 letters when guessing from a linked word. We don’t send correct guesses as text or letters you haven’t submitted. Please keep personal details out of guesses.</p>
-    <p>We count plays, finishes, time spent, guesses, hints and their outcomes. Board identifiers and word numbers tell us which puzzles and blanks players tried. Other statistics cover the tutorial, settings, navigation, reminder permissions, views of the Complete offer and purchase or Restore outcomes such as success or cancellation.</p>
+    <p>We count plays, finishes, time spent, guesses, hints and their outcomes. Board identifiers and word numbers tell us which puzzles and blanks players tried. Other statistics cover the tutorial, settings, navigation, reminder permissions, use of the share buttons, views of the Complete offer and purchase or Restore outcomes such as success or cancellation.</p>
     <p>Technical summaries cover loading times, slow frames, memory use, save failures, puzzle updates and discarded statistics. When both switches are on, we can also count errors by type. Reports identify the build and its intended audience.</p>
     <p>GameAnalytics adds random installation and session identifiers, timestamps, game version, device and system details, network type and session length. It may report its own technical errors. The installation identifier groups events from the same installation. GameAnalytics sees your connection's IP address and may infer your country from it.</p>
     <p>Wordstrand doesn’t ask for your name or email. Statistics exclude clues, save files, prices, payment details, purchase tokens, order numbers, billing records, advertising identifiers, screenshots and recordings.</p>
@@ -148,7 +150,7 @@ footer p{max-width:68ch;margin:0 auto}
     <p>You can turn <strong>Play statistics</strong> and <strong>Crash reports</strong> on or off independently in Settings. Older versions may call Play statistics “Gameplay analytics”.</p>
     <p>The update to the new save format starts a fresh game. Progress and settings from the previous format do not carry over. Both privacy switches start on again. If you previously turned either one off, turn it off again in Settings. The new save keeps your choices across updates. You can restore Wordstrand Complete through Google Play.</p>
     <p>If a version of Wordstrand has no configuration for one of these services, it sends nothing to that service, regardless of the switch setting.</p>
-    <p>You can play, buy Wordstrand Complete and restore purchases with both optional services off. Google Play still processes the purchase and billing information needed when you buy or restore Complete.</p>
+    <p>You can play, buy Wordstrand Complete and restore purchases with both optional services off. Google Play and our verification service still process the information needed to check purchases and restore access.</p>
   </section>
   <section id="deletion" aria-labelledby="deletion-title">
     <h2 id="deletion-title">Retention, deletion and security</h2>
@@ -156,8 +158,10 @@ footer p{max-width:68ch;margin:0 auto}
     <p>We keep support correspondence only as long as needed to respond, resolve the enquiry and meet applicable legal obligations. You can request deletion of correspondence by emailing <a href="mailto:support@stillgrove.dev">support@stillgrove.dev</a>. There is no Wordstrand player account to delete.</p>
     <p>Sentry error reports can be retained for up to 90 days during the initial service trial, then 30 days on the free Developer plan. We do not keep a separate archive of these reports. To request deletion, email <a href="mailto:support@stillgrove.dev">support@stillgrove.dev</a> with the approximate report date, game version and device model so we can try to locate the report. Because reports have no named player account, we may be unable to identify a particular report from an email address alone. Turning reporting off or uninstalling does not delete reports already delivered to Sentry.</p>
     <p>GameAnalytics retention and available detail vary by event type and age under its <a href="https://docs.gameanalytics.com/event-tracking-and-integrations/data-retention-and-limits/data-retention-practices/">published retention practices</a>. A short dashboard lookback does not mean that all underlying data has been deleted. We do not export or keep a separate archive of these analytics. Contact <a href="mailto:support@stillgrove.dev">support@stillgrove.dev</a> about access or deletion. We may need your help identifying records tied to a random installation identifier. Switching analytics off or uninstalling does not remove previously delivered data.</p>
+    <p><strong>Complete purchase records.</strong> Uninstalling removes the local access record. Our service keeps purchase and installation records so it can restore permanent purchases, check ownership and prevent access after refunds. These records have no automatic deletion date and can remain after a refund. Temporary download sessions expire after five minutes.</p>
+    <p>To request access or deletion, email <a href="mailto:support@stillgrove.dev">support@stillgrove.dev</a> with the approximate purchase date and the game version. Please do not send card details, passwords or purchase tokens. We may need more information to locate and verify your request. We may need to keep records to honour purchases, manage refunds, prevent misuse or meet legal obligations.</p>
     <p>Uninstalling does not delete Google’s purchase or diagnostic records. Google manages their retention and deletion under its own privacy policy and account controls. Any purchase-support or financial records we keep are retained only as needed for those purposes and applicable legal obligations. Those obligations can limit what we can delete.</p>
-    <p>Game files use Android’s private app storage. Purchases are handled by the Google Play service. Email is delivered by the email providers involved in your message. This policy page is served over HTTPS.</p>
+    <p>Game files use Android’s private app storage. Google Play handles payments and Stillgrove verifies purchases. Email is delivered by the email providers involved in your message. This policy page is served over HTTPS.</p>
   </section>
   <section aria-labelledby="children-title">
     <h2 id="children-title">Children</h2>
