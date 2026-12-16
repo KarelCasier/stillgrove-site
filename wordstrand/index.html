@@ -2,56 +2,1252 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Wordstrand — Stillgrove</title>
-<meta name="description" content="A word-association game for Android. Follow connected clues, one word at a time. No ads or timers.">
-<meta name="theme-color" content="#131a15">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Wordstrand — Word Association Puzzle by Stillgrove</title>
+<meta name="description" content="Connect clues to find linked words. 32 worlds, 160 levels, and a fresh Daily level every day. No ads, no timers, no subscriptions. Available on Android; iOS coming soon.">
+<meta name="theme-color" content="#0b1822">
 <link rel="canonical" href="https://stillgrove.dev/wordstrand/">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://stillgrove.dev/wordstrand/">
+<meta property="og:title" content="Wordstrand — Every word leads to another.">
+<meta property="og:description" content="A word-association puzzle where connected clues point to each missing word. No ads, no timers, no subscriptions. Out now on Android; iOS coming soon.">
+<meta property="og:image" content="https://stillgrove.dev/wordstrand/assets/og-wordstrand.png">
+<meta property="og:image:width" content="1024">
+<meta property="og:image:height" content="500">
+<meta property="og:image:alt" content="Wordstrand wordmark beside a connected word web with four clues pointing to a four-letter blank.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Wordstrand — Every word leads to another.">
+<meta name="twitter:description" content="Connect clues to find linked words. No ads, no timers, no subscriptions. Available on Android; iOS coming soon.">
+<meta name="twitter:image" content="https://stillgrove.dev/wordstrand/assets/og-wordstrand.png">
+<link rel="icon" href="/wordstrand/assets/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="/wordstrand/assets/icon-192.png">
 <style>
-@font-face{font-family:Inter;src:url('/assets/fonts/inter-latin.woff2') format('woff2');font-weight:400 500;font-display:swap}
-*{box-sizing:border-box}
-body{margin:auto;padding:clamp(1.25rem,5vw,3rem);max-width:64rem;min-height:100svh;display:grid;grid-template-rows:auto 1fr auto;background:#131a15;color:#e7e3d6;font:1rem/1.55 Inter,system-ui,sans-serif}
-header,footer{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}
-header img{display:block;width:8rem;height:auto}
-a,summary{color:inherit;text-underline-offset:.23em}
-a:focus-visible,summary:focus-visible{outline:2px solid #e7e3d6;outline-offset:.4rem}
-main{text-align:center;align-self:center;padding:clamp(2rem,6vh,5rem) 0}
-h1{margin:0;font:400 clamp(2.85rem,11vw,6.5rem)/1.1 Georgia,serif;letter-spacing:-.05em}
-p{margin:.85rem auto 0;max-width:27rem;text-wrap:balance}
-details{margin:clamp(2rem,6vh,4rem) auto;max-width:32rem}
-summary{display:block;cursor:pointer}
-summary::-webkit-details-marker{display:none}
-.words{display:flex;align-items:center;font-size:clamp(.76rem,3.6vw,1.16rem);letter-spacing:.09em;font-weight:500}
-.words span{width:28%;padding:.75em 0;border-radius:.49em;background:#accfba;color:#131a15}
-.words i{height:2px;flex:1;background:#accfba}
-.words .missing{color:#e7e3d6;background:none;outline:2px solid #accfba;outline-offset:-2px}
-details[open] .missing,.answer{display:none}
-details[open] .answer{display:block;background:#f4c381}
-.prompt,footer{color:#becabe;font-size:.9rem}
-.prompt{display:block;margin:1em auto 0}
-details[open] .prompt{display:none}
-.play{display:inline-block;background:#e7e3d6;color:#131a15;padding:.84rem 1.65rem;border-radius:2rem;font-weight:500;text-decoration:none}
-.play:hover{background:#accfba}
-footer{border-top:1px solid #35433a;padding-top:1.4rem}
+@font-face{
+  font-family:'Open Sans';
+  font-style:normal;
+  font-weight:400;
+  font-display:swap;
+  src:url('/wordstrand/assets/open-sans-regular.ttf') format('truetype');
+}
+@font-face{
+  font-family:'Open Sans';
+  font-style:normal;
+  font-weight:600;
+  font-display:swap;
+  src:url('/wordstrand/assets/open-sans-semibold.ttf') format('truetype');
+}
+@font-face{
+  font-family:'Ink Vessel';
+  font-style:normal;
+  font-weight:400;
+  font-display:swap;
+  src:url('/wordstrand/assets/ink-vessel.ttf') format('truetype');
+}
+:root{
+  color-scheme:dark;
+  --field:#0b1822;
+  --field-deep:#071118;
+  --band-1:#0e1f2c;
+  --band-2:#122736;
+  --sheet:#132530;
+  --vessel:#1d3b49;
+  --vessel-hover:#25495a;
+  --solved:#1f6478;
+  --selected:#369eb9;
+  --selected-hover:#4cb3cd;
+  --rim:#d9f3f8;
+  --ink:#e9f3f5;
+  --ink-muted:#9ab7c1;
+  --ink-on-accent:#071922;
+  --rule:#1d3644;
+  --warn-ink:#f2c97d;
+  --ease-out:cubic-bezier(0.16, 1, 0.3, 1);
+  --max:1160px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{
+  background:var(--field);
+  scroll-behavior:smooth;
+  scrollbar-color:var(--vessel) var(--field);
+}
+body{
+  background:var(--field);
+  color:var(--ink);
+  font-family:'Open Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+  font-size:1rem;
+  line-height:1.65;
+  min-height:100dvh;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+  font-variant-numeric:tabular-nums;
+}
+::selection{background:var(--selected);color:var(--ink-on-accent)}
+a{
+  color:inherit;
+  text-underline-offset:.24em;
+  text-decoration-thickness:1px;
+}
+a:focus-visible,button:focus-visible{
+  outline:2px solid var(--rim);
+  outline-offset:4px;
+}
+.skip-link{
+  position:absolute;top:0;left:20px;z-index:20;
+  padding:10px 16px;
+  background:var(--selected);color:var(--ink-on-accent);
+  font-weight:600;border-radius:0 0 12px 12px;
+  transform:translateY(-120%);
+  text-decoration:none;
+}
+.skip-link:focus{transform:none}
+
+/* Top bar */
+.top{
+  width:min(var(--max),calc(100% - 40px));
+  margin:0 auto;
+  padding:22px 0;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+}
+.studio-brand{
+  display:inline-flex;align-items:center;
+  opacity:.92;transition:opacity .2s ease;
+}
+.studio-brand:hover{opacity:1}
+.studio-brand img{display:block;height:24px;width:auto}
+.top-nav{
+  display:flex;align-items:center;gap:24px;
+  font-size:.9rem;color:var(--ink-muted);
+}
+.top-nav a{
+  text-decoration:none;padding:6px 0;
+  transition:color .2s ease;
+}
+.top-nav a:hover{color:var(--ink)}
+
+/* Hero */
+.hero-wrap{
+  position:relative;
+  overflow:hidden;
+  padding:clamp(24px,4vw,56px) 0 clamp(64px,8vw,108px);
+}
+.hero-waves{
+  position:absolute;
+  left:0;right:0;bottom:0;
+  width:100%;height:180px;
+  pointer-events:none;
+  display:block;
+}
+.hero{
+  position:relative;z-index:2;
+  width:min(var(--max),calc(100% - 40px));
+  margin:0 auto;
+  display:grid;
+  grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);
+  gap:clamp(36px,5vw,72px);
+  align-items:center;
+}
+.title-lockup{
+  display:flex;align-items:center;gap:16px;
+  margin-bottom:24px;
+}
+.app-icon{
+  width:56px;height:56px;border-radius:15px;
+  display:block;flex-shrink:0;
+}
+.wordmark{
+  font-family:'Ink Vessel',sans-serif;
+  font-size:clamp(1.65rem,2.6vw,2.1rem);
+  letter-spacing:.08em;
+  line-height:1;
+  color:var(--ink);
+  font-weight:400;
+}
+h1{
+  font-size:clamp(2.45rem,4.9vw,4rem);
+  font-weight:600;
+  line-height:1.06;
+  letter-spacing:-.03em;
+  text-wrap:balance;
+  max-width:13ch;
+  margin-bottom:22px;
+}
+.lead{
+  font-size:clamp(1.05rem,1.35vw,1.1875rem);
+  line-height:1.62;
+  color:var(--ink-muted);
+  max-width:48ch;
+  margin-bottom:32px;
+}
+.lead strong{color:var(--ink);font-weight:500}
+
+.actions{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:14px;
+  margin-bottom:22px;
+}
+.btn-primary{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:11px;
+  min-height:52px;
+  padding:0 26px;
+  border-radius:999px;
+  background:var(--selected);
+  color:var(--ink-on-accent);
+  font-weight:600;
+  font-size:.98rem;
+  letter-spacing:-.01em;
+  text-decoration:none;
+  border:2px solid transparent;
+  box-shadow:inset 0 0 0 2px rgba(217,243,248,.22);
+  transition:background-color .22s var(--ease-out), box-shadow .22s var(--ease-out);
+}
+.btn-primary:hover{
+  background:var(--selected-hover);
+  box-shadow:inset 0 0 0 2px rgba(217,243,248,.48);
+}
+.btn-primary svg,.btn-quiet svg{flex-shrink:0}
+.btn-quiet{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:9px;
+  min-height:52px;
+  padding:0 22px;
+  border-radius:999px;
+  background:var(--sheet);
+  color:var(--ink);
+  font-weight:500;
+  font-size:.95rem;
+  text-decoration:none;
+  border:1px solid var(--rule);
+  transition:background-color .2s var(--ease-out), border-color .2s var(--ease-out);
+}
+.btn-quiet:hover{
+  background:var(--vessel);
+  border-color:var(--selected);
+}
+
+.platform-note{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:10px 14px;
+  padding-top:18px;
+  border-top:1px solid var(--rule);
+  max-width:46ch;
+  font-size:.92rem;
+  color:var(--ink-muted);
+}
+.ios-pill{
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  padding:5px 12px;
+  border-radius:999px;
+  background:var(--sheet);
+  border:1px solid var(--rule);
+  color:var(--ink);
+  font-weight:500;
+  font-size:.86rem;
+}
+.platform-note a{
+  color:var(--selected-hover);
+  font-weight:500;
+}
+.platform-note a:hover{color:var(--ink)}
+
+/* Interactive Mini-Board (Hero Right) */
+.board-shell{
+  position:relative;
+  background:var(--field-deep);
+  border-radius:26px;
+  border:1px solid var(--rule);
+  overflow:hidden;
+  width:100%;
+  max-width:440px;
+  margin-left:auto;
+}
+.board-bar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:16px 20px 8px;
+  font-size:.88rem;
+}
+.board-title{font-weight:600;color:var(--ink);letter-spacing:-.01em}
+.board-count{color:var(--ink-muted);font-size:.84rem}
+
+.web-stage{
+  position:relative;
+  width:100%;
+  aspect-ratio:420 / 264;
+  user-select:none;
+}
+.web-strands{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  pointer-events:none;
+}
+.strand-path{
+  fill:none;
+  stroke:var(--solved);
+  stroke-width:3.2;
+  stroke-linecap:round;
+  opacity:.72;
+  transition:stroke .4s var(--ease-out), opacity .4s var(--ease-out), stroke-width .4s var(--ease-out);
+}
+.strand-path.active{
+  stroke:var(--selected-hover);
+  opacity:1;
+  stroke-width:4;
+}
+.board-shell.is-solved .strand-path{
+  stroke:var(--selected-hover);
+  opacity:1;
+  stroke-width:3.8;
+}
+
+.node{
+  position:absolute;
+  transform:translate(-50%,-50%);
+  height:40px;
+  padding:0 16px;
+  border-radius:999px;
+  border:0;
+  background:var(--solved);
+  color:var(--ink);
+  font-family:'Ink Vessel',sans-serif;
+  font-size:1.02rem;
+  letter-spacing:.09em;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+  transition:background-color .22s var(--ease-out), box-shadow .22s var(--ease-out);
+}
+.node:hover{
+  background:var(--selected);
+  color:var(--ink-on-accent);
+}
+.node[aria-pressed="true"]{
+  background:var(--selected-hover);
+  color:var(--ink-on-accent);
+}
+.node-target{
+  min-width:118px;
+  height:44px;
+  padding:0 18px;
+  background:var(--selected);
+  color:var(--ink-on-accent);
+  box-shadow:inset 0 0 0 2.5px var(--field-deep), inset 0 0 0 4.5px var(--rim);
+  overflow:hidden;
+  cursor:default;
+}
+.node-target:hover{
+  background:var(--selected);
+  color:var(--ink-on-accent);
+}
+.node-target .target-fill{
+  position:absolute;
+  inset:0;
+  border-radius:inherit;
+  background:var(--solved);
+  clip-path:circle(0% at 50% 50%);
+  transition:clip-path .72s var(--ease-out);
+  pointer-events:none;
+}
+.board-shell.is-solved .node-target{
+  color:var(--ink);
+  box-shadow:none;
+}
+.board-shell.is-solved .node-target .target-fill{
+  clip-path:circle(120% at 50% 50%);
+}
+.node-target .target-letters{
+  position:relative;
+  z-index:2;
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+}
+.slot-char{
+  display:inline-block;
+  min-width:.82ch;
+  text-align:center;
+}
+.slot-char.is-empty{opacity:.85}
+.slot-char.is-locked{text-decoration:underline;text-underline-offset:4px}
+
+.node-target.shake{animation:refuse .34s ease}
+@keyframes refuse{
+  0%,100%{transform:translate(-50%,-50%)}
+  25%{transform:translate(calc(-50% - 5px),-50%)}
+  75%{transform:translate(calc(-50% + 5px),-50%)}
+}
+
+/* Board dock */
+.board-dock{
+  background:var(--sheet);
+  border-top:1px solid var(--rule);
+  border-radius:20px 20px 0 0;
+  padding:16px 18px 18px;
+}
+.clue-text{
+  font-size:.95rem;
+  line-height:1.45;
+  color:var(--ink);
+  min-height:2.9em;
+  margin-bottom:12px;
+}
+.clue-word{
+  color:var(--selected-hover);
+  font-weight:600;
+  letter-spacing:.02em;
+}
+.clue-feedback{
+  font-size:.82rem;
+  color:var(--warn-ink);
+  min-height:1.3em;
+  margin-top:-6px;
+  margin-bottom:10px;
+}
+.source-row{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  margin-bottom:14px;
+}
+.source-hint{
+  font-size:.82rem;
+  color:var(--ink-muted);
+}
+.src-pill{
+  min-height:36px;
+  padding:0 14px;
+  border-radius:999px;
+  border:1px solid var(--solved);
+  background:transparent;
+  color:var(--selected-hover);
+  font-size:.82rem;
+  font-weight:600;
+  letter-spacing:.02em;
+  cursor:pointer;
+  transition:background-color .18s ease, color .18s ease;
+}
+.src-pill:hover{
+  background:var(--vessel);
+  color:var(--ink);
+}
+
+.mini-keys{
+  display:grid;
+  grid-template-columns:repeat(5,minmax(0,1fr));
+  gap:8px;
+}
+.key-btn{
+  min-height:44px;
+  border:0;
+  border-radius:12px;
+  background:var(--field-deep);
+  color:var(--ink);
+  font-family:'Ink Vessel',sans-serif;
+  font-size:1.05rem;
+  cursor:pointer;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  transition:background-color .15s ease, color .15s ease;
+}
+.key-btn:hover{background:var(--vessel)}
+.key-btn:active{background:var(--selected);color:var(--ink-on-accent)}
+.key-btn.key-action{
+  font-family:'Open Sans',system-ui,sans-serif;
+  font-size:.84rem;
+  font-weight:600;
+}
+.key-btn.key-submit{
+  background:var(--selected);
+  color:var(--ink-on-accent);
+}
+.key-btn.key-submit:hover{background:var(--selected-hover)}
+
+.solve-card{display:none}
+.board-shell.is-solved .play-controls{display:none}
+.board-shell.is-solved .solve-card{display:block}
+.solve-quote{
+  font-size:1rem;
+  line-height:1.5;
+  color:var(--ink);
+  margin-bottom:6px;
+}
+.solve-meta{
+  font-size:.84rem;
+  color:var(--ink-muted);
+  margin-bottom:16px;
+}
+.solve-actions{
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+.btn-replay{
+  min-height:44px;
+  padding:0 16px;
+  border-radius:999px;
+  border:1px solid var(--rule);
+  background:var(--field-deep);
+  color:var(--ink);
+  font-weight:500;
+  font-size:.88rem;
+  cursor:pointer;
+  transition:background-color .18s ease;
+}
+.btn-replay:hover{background:var(--vessel)}
+.btn-solve-play{
+  flex:1;
+  min-height:44px;
+  padding:0 16px;
+  border-radius:999px;
+  background:var(--selected);
+  color:var(--ink-on-accent);
+  font-weight:600;
+  font-size:.88rem;
+  text-decoration:none;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  transition:background-color .18s ease;
+}
+.btn-solve-play:hover{background:var(--selected-hover)}
+
+/* Gallery Section */
+.gallery-band{
+  background:var(--band-1);
+  padding:clamp(56px,7vw,92px) 20px;
+  border-top:1px solid var(--rule);
+}
+.section-head{
+  width:min(var(--max),100%);
+  margin:0 auto 28px;
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap:20px;
+}
+h2{
+  font-size:clamp(1.75rem,3.2vw,2.45rem);
+  font-weight:600;
+  line-height:1.12;
+  letter-spacing:-.025em;
+  text-wrap:balance;
+}
+.section-sub{
+  margin-top:10px;
+  color:var(--ink-muted);
+  max-width:52ch;
+  font-size:1rem;
+}
+.gallery-controls{
+  display:flex;
+  gap:10px;
+  flex-shrink:0;
+}
+.round-btn{
+  width:44px;height:44px;
+  border-radius:999px;
+  border:1px solid var(--rule);
+  background:var(--sheet);
+  color:var(--ink);
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+  transition:background-color .18s ease, border-color .18s ease;
+}
+.round-btn:hover{background:var(--vessel);border-color:var(--selected)}
+
+.poster-rail{
+  display:flex;
+  gap:20px;
+  overflow-x:auto;
+  scroll-snap-type:x mandatory;
+  margin-inline:-20px;
+  scroll-padding-inline:max(20px,calc((100vw - var(--max)) / 2));
+  padding:6px max(20px,calc((100vw - var(--max)) / 2)) 18px;
+  scrollbar-width:thin;
+}
+.poster-item{
+  flex:0 0 clamp(232px,24vw,296px);
+  scroll-snap-align:start;
+  border-radius:18px;
+  overflow:hidden;
+  background:var(--field-deep);
+}
+.poster-item img{
+  display:block;
+  width:100%;
+  height:auto;
+  aspect-ratio:9 / 16;
+  object-fit:cover;
+}
+
+/* Modes & Editorial Sections */
+.content-band{
+  width:min(var(--max),calc(100% - 40px));
+  margin:0 auto;
+  padding:clamp(64px,8vw,104px) 0;
+}
+.modes-list{
+  margin-top:40px;
+  border-top:1px solid var(--rule);
+}
+.mode-row{
+  display:grid;
+  grid-template-columns:minmax(0,280px) minmax(0,1fr);
+  gap:16px 48px;
+  padding:30px 0;
+  border-bottom:1px solid var(--rule);
+  align-items:baseline;
+}
+.mode-name{
+  font-size:1.3rem;
+  font-weight:600;
+  letter-spacing:-.02em;
+  color:var(--ink);
+}
+.mode-count{
+  display:block;
+  margin-top:4px;
+  font-size:.9rem;
+  color:var(--selected-hover);
+  font-weight:500;
+}
+.mode-copy{
+  color:var(--ink-muted);
+  max-width:60ch;
+  font-size:1.02rem;
+}
+.mode-copy strong{color:var(--ink);font-weight:500}
+.inline-vessel{
+  display:inline-block;
+  padding:1px 9px;
+  border-radius:999px;
+  background:var(--vessel);
+  color:var(--ink);
+  font-family:'Ink Vessel',sans-serif;
+  font-size:.86em;
+  letter-spacing:.07em;
+  vertical-align:baseline;
+}
+
+/* Craft & Quiet Guarantees */
+.specs-band{
+  background:var(--sheet);
+  border-top:1px solid var(--rule);
+  border-bottom:1px solid var(--rule);
+  padding:clamp(60px,7.5vw,96px) 20px;
+}
+.specs-inner{
+  width:min(var(--max),100%);
+  margin:0 auto;
+}
+.specs-grid{
+  margin-top:38px;
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:36px 56px;
+}
+.spec-item{
+  padding-top:20px;
+  border-top:1px solid var(--rule);
+}
+.spec-item h3{
+  font-size:1.125rem;
+  font-weight:600;
+  letter-spacing:-.015em;
+  margin-bottom:10px;
+  color:var(--ink);
+}
+.spec-item p{
+  color:var(--ink-muted);
+  max-width:52ch;
+  font-size:.98rem;
+}
+.spec-item strong{color:var(--ink);font-weight:500}
+
+/* Final Availability CTA */
+.close-band{
+  position:relative;
+  width:min(var(--max),calc(100% - 40px));
+  margin:0 auto;
+  padding:clamp(64px,8vw,108px) 0;
+}
+.close-grid{
+  display:grid;
+  grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);
+  gap:36px 64px;
+  align-items:center;
+}
+.close-copy h2{margin-bottom:14px}
+.close-copy p{
+  color:var(--ink-muted);
+  max-width:48ch;
+  margin-bottom:28px;
+  font-size:1.04rem;
+}
+.ios-panel{
+  background:var(--sheet);
+  border:1px solid var(--rule);
+  border-radius:22px;
+  padding:28px;
+}
+.ios-panel-head{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  margin-bottom:12px;
+}
+.ios-panel h3{
+  font-size:1.15rem;
+  font-weight:600;
+  letter-spacing:-.015em;
+}
+.ios-panel p{
+  color:var(--ink-muted);
+  font-size:.95rem;
+  margin-bottom:18px;
+}
+.ios-panel a{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  color:var(--selected-hover);
+  font-weight:500;
+  font-size:.95rem;
+}
+.ios-panel a:hover{color:var(--ink)}
+
+/* Footer */
+footer{
+  border-top:1px solid var(--rule);
+  padding:28px 0 calc(28px + env(safe-area-inset-bottom));
+}
+.foot-inner{
+  width:min(var(--max),calc(100% - 40px));
+  margin:0 auto;
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px 28px;
+  color:var(--ink-muted);
+  font-size:.875rem;
+}
+.foot-links{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px 24px;
+  align-items:center;
+}
+.foot-links a{text-decoration:none}
+.foot-links a:hover{color:var(--ink);text-decoration:underline}
+
+@media (max-width:920px){
+  .hero{
+    grid-template-columns:1fr;
+    gap:40px;
+  }
+  .board-shell{margin:0 auto}
+  .mode-row{grid-template-columns:1fr;gap:10px}
+  .specs-grid{grid-template-columns:1fr;gap:28px}
+  .close-grid{grid-template-columns:1fr;gap:28px}
+}
+@media (max-width:560px){
+  .top{padding:18px 0}
+  .studio-brand img{height:20px}
+  .top-nav{gap:16px;font-size:.85rem}
+  .title-lockup{margin-bottom:18px}
+  .app-icon{width:48px;height:48px;border-radius:13px}
+  .actions{flex-direction:column;align-items:stretch}
+  .btn-primary,.btn-quiet{width:100%}
+  .gallery-controls{display:none}
+  .node{height:36px;padding:0 13px;font-size:.92rem}
+  .node-target{min-width:104px;height:40px}
+  .mini-keys{gap:6px}
+  .key-btn{min-height:42px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .node-target .target-fill,.strand-path,.node,.btn-primary,.btn-quiet{transition:none}
+  .node-target.shake{animation:none}
+}
 </style>
 </head>
 <body>
-<header><a href="/" aria-label="Stillgrove home"><img src="/brand/stillgrove-horizontal-on-dark.svg" alt="Stillgrove" width="156" height="39"></a></header>
-<main>
-<h1>Wordstrand</h1>
-<p>Find the word that joins two clues. Each answer opens another path across the board.</p>
-<details>
-<summary>
-<span class="words"><span>STAR</span><i></i><span class="missing" aria-label="Four letters">_ _ _ _</span><span class="answer">FISH</span><i></i><span>BOWL</span></span>
-<span class="prompt">Which four letters fit? Tap to reveal.</span>
-</summary>
-<p>Starfish. Fishbowl. One word connects both.</p>
-</details>
-<a class="play" href="https://play.google.com/store/apps/details?id=com.stillgrove.wordstrand">View on Google Play</a>
-<p class="prompt">Android · No ads · No timers</p>
-<p class="prompt">Access is limited to invited testers before launch.</p>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="top">
+  <a class="studio-brand" href="/" aria-label="Stillgrove home">
+    <img src="/brand/stillgrove-horizontal-on-dark.svg" alt="Stillgrove" width="144" height="36">
+  </a>
+  <nav class="top-nav" aria-label="Wordstrand links">
+    <a href="https://youtu.be/_JJfv40gTHQ" target="_blank" rel="noopener">Trailer</a>
+    <a href="/wordstrand/privacy/">Privacy</a>
+    <a href="mailto:support@stillgrove.dev">Support</a>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="hero-wrap" aria-labelledby="hero-heading">
+    <div class="hero">
+      <div>
+        <div class="title-lockup">
+          <img class="app-icon" src="/wordstrand/assets/icon-256.webp" alt="Wordstrand icon" width="56" height="56">
+          <span class="wordmark">WORDSTRAND</span>
+        </div>
+        <h1 id="hero-heading">Every word leads to another.</h1>
+        <p class="lead">
+          A word-association puzzle where connected clues point to each missing word. Solve one to unlock the blanks linked to it, at your own pace, completely free of ads, timers, and subscriptions.
+        </p>
+
+        <div class="actions">
+          <a class="btn-primary" href="https://play.google.com/store/apps/details?id=com.stillgrove.wordstrand">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.61 1.814L13.793 12 3.61 22.186a1.75 1.75 0 0 1-.61-1.335V3.149c0-.517.224-.995.61-1.335zm11.24 11.24l2.707 2.707-11.21 6.382 8.503-9.089zm3.816-2.172l2.14 1.219c.88.5.88 1.798 0 2.298l-2.14 1.219-2.99-2.99 2.99-2.746zm-3.816-1.936L6.347 1.857l11.21 6.382-2.707 2.707z"/></svg>
+            <span>Get it on Google Play</span>
+          </a>
+          <a class="btn-quiet" href="https://youtu.be/_JJfv40gTHQ" target="_blank" rel="noopener">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.75a1 1 0 0 1 1.52-.85l11.2 7.25a1 1 0 0 1 0 1.7l-11.2 7.25A1 1 0 0 1 7 19.25V4.75z"/></svg>
+            <span>Watch trailer</span>
+          </a>
+        </div>
+
+        <div class="platform-note">
+          <span class="ios-pill">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.365 1.43c0 1.14-.465 2.22-1.225 3.015-.82.855-2.145 1.515-3.285 1.425-.135-1.11.405-2.295 1.155-3.045.825-.855 2.235-1.485 3.355-1.395zm4.545 15.69c-.435.99-.645 1.44-1.2 2.31-.78 1.2-1.875 2.7-3.24 2.715-1.215.015-1.53-.795-3.18-.78-1.65.015-1.995.795-3.21.78-1.365-.015-2.4-1.365-3.18-2.565-2.19-3.36-2.415-7.305-1.065-9.39.96-1.485 2.475-2.355 3.9-2.355 1.455 0 2.37.795 3.57.795 1.17 0 1.875-.795 3.555-.795 1.275 0 2.61.69 3.57 1.89-3.135 1.725-2.625 6.21.48 7.395z"/></svg>
+            <span>iOS coming soon</span>
+          </span>
+          <span>On iPhone or iPad? <a href="mailto:support@stillgrove.dev?subject=Wordstrand%20for%20iOS&amp;body=Hi%2C%20please%20let%20me%20know%20when%20Wordstrand%20launches%20on%20iOS.">Ask for a launch heads-up</a></span>
+        </div>
+      </div>
+
+      <!-- Interactive playable sample board -->
+      <div class="board-shell" id="mini-board" aria-label="Interactive Wordstrand sample puzzle">
+        <div class="board-bar">
+          <span class="board-title" id="board-title">Try a four-clue blank</span>
+          <span class="board-count" id="board-count">4 / 5</span>
+        </div>
+
+        <div class="web-stage">
+          <svg class="web-strands" viewBox="0 0 420 264" preserveAspectRatio="none" aria-hidden="true">
+            <path class="strand-path" data-strand="BEAN" d="M 116 58 Q 186 58 242 118"/>
+            <path class="strand-path" data-strand="COFFEE" d="M 102 152 Q 168 138 242 118"/>
+            <path class="strand-path active" data-strand="FOAM" d="M 326 162 Q 298 136 242 118"/>
+            <path class="strand-path" data-strand="STEAM" d="M 218 220 Q 234 172 242 118"/>
+          </svg>
+
+          <button class="node" type="button" data-source="BEAN" aria-pressed="false" style="left:27.6%;top:22%">BEAN</button>
+          <button class="node" type="button" data-source="COFFEE" aria-pressed="false" style="left:24.3%;top:57.6%">COFFEE</button>
+          <button class="node" type="button" data-source="FOAM" aria-pressed="true" style="left:77.6%;top:61.4%">FOAM</button>
+          <button class="node" type="button" data-source="STEAM" aria-pressed="false" style="left:51.9%;top:83.3%">STEAM</button>
+
+          <div class="node node-target" id="target-node" style="left:57.6%;top:44.7%" aria-live="polite" aria-label="Four letter blank">
+            <span class="target-fill" aria-hidden="true"></span>
+            <span class="target-letters" id="target-letters">
+              <span class="slot-char is-empty">-</span>
+              <span class="slot-char is-empty">-</span>
+              <span class="slot-char is-empty">-</span>
+              <span class="slot-char is-empty">-</span>
+            </span>
+          </div>
+        </div>
+
+        <div class="board-dock">
+          <div class="play-controls">
+            <p class="clue-text" id="clue-text" aria-live="polite">Whisk ___ (4) into a fluffy <span class="clue-word">FOAM</span>.</p>
+            <p class="clue-feedback" id="clue-feedback" aria-live="polite"></p>
+            <div class="source-row">
+              <span class="source-hint">Tap any solved word above to switch clues</span>
+              <button class="src-pill" type="button" id="hint-btn">+ Letter</button>
+            </div>
+            <div class="mini-keys" role="group" aria-label="Letter keys">
+              <button class="key-btn" type="button" data-key="M">M</button>
+              <button class="key-btn" type="button" data-key="I">I</button>
+              <button class="key-btn" type="button" data-key="L">L</button>
+              <button class="key-btn" type="button" data-key="K">K</button>
+              <button class="key-btn key-action" type="button" data-key="BACK" aria-label="Backspace">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 5H9l-7 7 7 7h12a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1z"/><path d="M17 9l-6 6M11 9l6 6"/></svg>
+              </button>
+              <button class="key-btn" type="button" data-key="S">S</button>
+              <button class="key-btn" type="button" data-key="O">O</button>
+              <button class="key-btn" type="button" data-key="A">A</button>
+              <button class="key-btn" type="button" data-key="T">T</button>
+              <button class="key-btn key-action key-submit" type="button" data-key="ENTER">Go</button>
+            </div>
+          </div>
+
+          <div class="solve-card" id="solve-card">
+            <p class="solve-quote">“Four clues, one word—and every right answer opens the next.”</p>
+            <p class="solve-meta">160 full levels and a fresh Daily wait on Android.</p>
+            <div class="solve-actions">
+              <button class="btn-replay" type="button" id="replay-btn">Replay</button>
+              <a class="btn-solve-play" href="https://play.google.com/store/apps/details?id=com.stillgrove.wordstrand">Play on Android</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <svg class="hero-waves" viewBox="0 0 1440 180" preserveAspectRatio="none" aria-hidden="true">
+      <path fill="#0e1f2c" d="M0 98C220 44 410 132 690 88C970 44 1210 124 1440 72V180H0Z"/>
+    </svg>
+  </section>
+
+  <!-- Native Screenshot Poster Strip -->
+  <section class="gallery-band" aria-labelledby="gallery-heading">
+    <div class="section-head">
+      <div>
+        <h2 id="gallery-heading">Built as one living board.</h2>
+        <p class="section-sub">Read clues, type right on the web, and follow each solved word across the screen. Light paper and deep dark inks included.</p>
+      </div>
+      <div class="gallery-controls">
+        <button class="round-btn" type="button" id="rail-prev" aria-label="Scroll screenshots left">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+        <button class="round-btn" type="button" id="rail-next" aria-label="Scroll screenshots right">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="poster-rail" id="poster-rail" tabindex="0" aria-label="Wordstrand screenshots">
+      <figure class="poster-item">
+        <img src="/wordstrand/assets/01-clues.webp" alt="A four-letter blank connected to SAW, NAIL, PLANK, and WALL above the clue dock. Headline: Four clues. One WORD." width="640" height="1138" loading="eager">
+      </figure>
+      <figure class="poster-item">
+        <img src="/wordstrand/assets/02-calm.webp" alt="Light theme board with blue ink words BED and NIGHT and clue Up the blank to BED. Headline: No ads. No timers. No RUSH." width="640" height="1138" loading="lazy">
+      </figure>
+      <figure class="poster-item">
+        <img src="/wordstrand/assets/03-story.webp" alt="Finished Nightwatch level revealing its title Better Safe Than Sorry and closing lines. Headline: Every level ends with a STORY." width="640" height="1138" loading="lazy">
+      </figure>
+      <figure class="poster-item">
+        <img src="/wordstrand/assets/04-scale.webp" alt="Completed 100-word Crossroads board Game Set Match above its closing card. Headline: Levels grow up to 100 WORDS." width="640" height="1138" loading="lazy">
+      </figure>
+      <figure class="poster-item">
+        <img src="/wordstrand/assets/05-jokes.webp" alt="Pun Parade riddle asking When is a door not a door? When it is a blank. Headline: Riddles, puns and dad JOKES." width="640" height="1138" loading="lazy">
+      </figure>
+      <figure class="poster-item">
+        <img src="/wordstrand/assets/06-pure.webp" alt="Pure Links board showing FISH, DOG, CAT, and MEOW with compound clue FISH plus blank. Headline: Just word pairs in Pure LINKS." width="640" height="1138" loading="lazy">
+      </figure>
+      <figure class="poster-item">
+        <img src="/wordstrand/assets/07-worlds.webp" alt="Worlds map connecting linked worlds in distinct ink colors above a level drawer. Headline: 32 worlds. 160 LEVELS." width="640" height="1138" loading="lazy">
+      </figure>
+      <figure class="poster-item">
+        <img src="/wordstrand/assets/08-daily.webp" alt="Daily screen showing today's puzzle ready above this week's calendar row. Headline: A fresh level every DAY." width="640" height="1138" loading="lazy">
+      </figure>
+    </div>
+  </section>
+
+  <!-- Modes & Catalog -->
+  <section class="content-band" aria-labelledby="modes-heading">
+    <h2 id="modes-heading">Two ways to play, plus a fresh Daily.</h2>
+    <p class="section-sub">Every board is hand-authored with multiple paths into hard words, so one tricky blank never stops the whole web.</p>
+
+    <div class="modes-list">
+      <article class="mode-row">
+        <div>
+          <h3 class="mode-name">Story worlds</h3>
+          <span class="mode-count">18 worlds &middot; 90 levels</span>
+        </div>
+        <p class="mode-copy">
+          Follow fill-in-the-blank sentences, compound words like <span class="inline-vessel">FISH</span> + <span class="inline-vessel">BOWL</span>, riddles, and puns. Each level keeps its true name hidden until you finish, then reveals its title and a short closing observation.
+        </p>
+      </article>
+
+      <article class="mode-row">
+        <div>
+          <h3 class="mode-name">Pure Links</h3>
+          <span class="mode-count">14 worlds &middot; 70 levels</span>
+        </div>
+        <p class="mode-copy">
+          Solve directly from word pairs and compound words alone—no sentence clues. Boards start small and open up into sweeping <strong>100-word</strong> webs where two distant branches meet back together.
+        </p>
+      </article>
+
+      <article class="mode-row">
+        <div>
+          <h3 class="mode-name">Daily levels</h3>
+          <span class="mode-count">Fresh every day &middot; 270+ in archive</span>
+        </div>
+        <p class="mode-copy">
+          A new puzzle arrives every morning, with larger Sunday boards. Today and the full Monday–Sunday week are always free, with <strong>spoiler-free text and picture share cards</strong> plus an optional Android home-screen widget.
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <!-- Player-First Promises -->
+  <section class="specs-band" aria-labelledby="quiet-heading">
+    <div class="specs-inner">
+      <h2 id="quiet-heading">Calm, readable, and yours offline.</h2>
+      <div class="specs-grid">
+        <div class="spec-item">
+          <h3>No ads, no timers, no hint coins</h3>
+          <p>Take five minutes or an evening. If your guess starts with the right letters, those letters stay locked in so you can build from them. Tap for an extra clue or a letter anytime—hints are free and unlimited.</p>
+        </div>
+        <div class="spec-item">
+          <h3>Works offline, no account required</h3>
+          <p>Play on flights, trains, or anywhere without a signal. No login walls, no ad tracking IDs, and both optional play statistics and crash reports can be turned off anytime in Settings.</p>
+        </div>
+        <div class="spec-item">
+          <h3>Built for phones and tablets</h3>
+          <p>Light and dark themes, adjustable warmth, High Contrast, Atkinson Hyperlegible (“Easy reading”), text scaling up to 125%, Reduce motion, optional piano tracks, and a movable floating keyboard on tablets.</p>
+        </div>
+        <div class="spec-item">
+          <h3>Free to start, one optional unlock</h3>
+          <p>Play three full worlds free (15 levels across Window Garden, Up the Oak, and Whiskers) plus every Daily in the current week. <strong>Wordstrand Complete</strong> is a single optional purchase without recurring subscriptions, unlocking all 32 worlds, the full Daily archive, extra ink styles including OLED mono, custom color mixing, and future worlds.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Closing Availability Band -->
+  <section class="close-band" aria-labelledby="download-heading">
+    <div class="close-grid">
+      <div class="close-copy">
+        <div class="title-lockup">
+          <img class="app-icon" src="/wordstrand/assets/icon-256.webp" alt="" width="56" height="56" aria-hidden="true">
+          <span class="wordmark">WORDSTRAND</span>
+        </div>
+        <h2 id="download-heading">Start your first web on Android.</h2>
+        <p>Free to download on Android phones and tablets, with three complete worlds and the current Daily week ready offline.</p>
+        <div class="actions">
+          <a class="btn-primary" href="https://play.google.com/store/apps/details?id=com.stillgrove.wordstrand">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.61 1.814L13.793 12 3.61 22.186a1.75 1.75 0 0 1-.61-1.335V3.149c0-.517.224-.995.61-1.335zm11.24 11.24l2.707 2.707-11.21 6.382 8.503-9.089zm3.816-2.172l2.14 1.219c.88.5.88 1.798 0 2.298l-2.14 1.219-2.99-2.99 2.99-2.746zm-3.816-1.936L6.347 1.857l11.21 6.382-2.707 2.707z"/></svg>
+            <span>Get it on Google Play</span>
+          </a>
+        </div>
+      </div>
+
+      <aside class="ios-panel" aria-labelledby="ios-heading">
+        <div class="ios-panel-head">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.365 1.43c0 1.14-.465 2.22-1.225 3.015-.82.855-2.145 1.515-3.285 1.425-.135-1.11.405-2.295 1.155-3.045.825-.855 2.235-1.485 3.355-1.395zm4.545 15.69c-.435.99-.645 1.44-1.2 2.31-.78 1.2-1.875 2.7-3.24 2.715-1.215.015-1.53-.795-3.18-.78-1.65.015-1.995.795-3.21.78-1.365-.015-2.4-1.365-3.18-2.565-2.19-3.36-2.415-7.305-1.065-9.39.96-1.485 2.475-2.355 3.9-2.355 1.455 0 2.37.795 3.57.795 1.17 0 1.875-.795 3.555-.795 1.275 0 2.61.69 3.57 1.89-3.135 1.725-2.625 6.21.48 7.395z"/></svg>
+          <h3 id="ios-heading">iOS coming soon</h3>
+        </div>
+        <p>Wordstrand is launching on Android first. An iPhone and iPad edition is planned next—send a quick note if you’d like a single email when it arrives on the App Store.</p>
+        <a href="mailto:support@stillgrove.dev?subject=Wordstrand%20for%20iOS&amp;body=Hi%2C%20please%20let%20me%20know%20when%20Wordstrand%20launches%20on%20iOS.">
+          <span>Request an iOS launch email</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+        </a>
+      </aside>
+    </div>
+  </section>
 </main>
-<footer><a href="/wordstrand/privacy/">Privacy and data deletion</a><a href="mailto:support@stillgrove.dev">Contact Stillgrove</a></footer>
+
+<footer>
+  <div class="foot-inner">
+    <a class="studio-brand" href="/" aria-label="Stillgrove">
+      <img src="/brand/stillgrove-horizontal-on-dark.svg" alt="Stillgrove" width="128" height="32">
+    </a>
+    <div class="foot-links">
+      <a href="https://play.google.com/store/apps/details?id=com.stillgrove.wordstrand">Google Play</a>
+      <a href="/wordstrand/privacy/">Privacy and data deletion</a>
+      <a href="mailto:support@stillgrove.dev">support@stillgrove.dev</a>
+      <span>&copy; 2026 Stillgrove</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var ANSWER = 'MILK';
+  var CLUES = {
+    FOAM: 'Whisk ___ (4) into a fluffy <span class="clue-word">FOAM</span>.',
+    STEAM: 'Baristas <span class="clue-word">STEAM</span> ___ (4) for a latte.',
+    COFFEE: 'Pour cold ___ (4) into hot <span class="clue-word">COFFEE</span>.',
+    BEAN: 'Roasted <span class="clue-word">BEAN</span>, steamed ___ (4).'
+  };
+
+  var board = document.getElementById('mini-board');
+  var titleEl = document.getElementById('board-title');
+  var countEl = document.getElementById('board-count');
+  var targetEl = document.getElementById('target-node');
+  var lettersEl = document.getElementById('target-letters');
+  var clueEl = document.getElementById('clue-text');
+  var feedbackEl = document.getElementById('clue-feedback');
+  var hintBtn = document.getElementById('hint-btn');
+  var replayBtn = document.getElementById('replay-btn');
+  var sourceBtns = board.querySelectorAll('[data-source]');
+  var strands = board.querySelectorAll('[data-strand]');
+  var keyBtns = board.querySelectorAll('[data-key]');
+
+  var activeSource = 'FOAM';
+  var locked = 0;
+  var draft = '';
+  var solved = false;
+
+  function renderLetters(){
+    var full = ANSWER.slice(0, locked) + draft;
+    var html = '';
+    for (var i = 0; i < ANSWER.length; i++){
+      var ch = full[i] || '-';
+      var cls = 'slot-char';
+      if (i < locked && !solved) cls += ' is-locked';
+      else if (!full[i]) cls += ' is-empty';
+      html += '<span class="' + cls + '">' + ch + '</span>';
+    }
+    lettersEl.innerHTML = html;
+    targetEl.setAttribute('aria-label', solved ? 'Solved: MILK' : ('Blank: ' + (full || 'empty') + ', 4 letters'));
+  }
+
+  function setSource(src){
+    if (!CLUES[src]) return;
+    activeSource = src;
+    clueEl.innerHTML = CLUES[src];
+    sourceBtns.forEach(function(btn){
+      btn.setAttribute('aria-pressed', btn.dataset.source === src ? 'true' : 'false');
+    });
+    strands.forEach(function(path){
+      path.classList.toggle('active', path.dataset.strand === src);
+    });
+  }
+
+  function solve(){
+    solved = true;
+    locked = ANSWER.length;
+    draft = '';
+    feedbackEl.textContent = '';
+    board.classList.add('is-solved');
+    titleEl.textContent = 'Morning Pour';
+    countEl.textContent = '5 / 5';
+    renderLetters();
+  }
+
+  function pulseRefuse(){
+    targetEl.classList.remove('shake');
+    void targetEl.offsetWidth;
+    targetEl.classList.add('shake');
+  }
+
+  function submit(){
+    if (solved) return;
+    var guess = ANSWER.slice(0, locked) + draft;
+    if (guess === ANSWER){
+      solve();
+      return;
+    }
+    if (guess.length === 0){
+      feedbackEl.textContent = 'Tap letters or type on your keyboard.';
+      return;
+    }
+    var match = 0;
+    while (match < guess.length && guess[match] === ANSWER[match]) match++;
+    if (match > locked){
+      locked = match;
+      draft = '';
+      feedbackEl.textContent = match === 1
+        ? 'First letter stays locked in—keep going.'
+        : 'First ' + match + ' letters stay locked in—keep going.';
+      renderLetters();
+    } else {
+      draft = '';
+      feedbackEl.textContent = 'Not quite—try another connected clue or + Letter.';
+      renderLetters();
+      pulseRefuse();
+    }
+  }
+
+  function pushLetter(ch){
+    if (solved) return;
+    feedbackEl.textContent = '';
+    if (locked + draft.length >= ANSWER.length) return;
+    draft += ch;
+    renderLetters();
+    if (ANSWER.slice(0, locked) + draft === ANSWER){
+      setTimeout(solve, 140);
+    }
+  }
+
+  function backspace(){
+    if (solved || draft.length === 0) return;
+    draft = draft.slice(0, -1);
+    feedbackEl.textContent = '';
+    renderLetters();
+  }
+
+  sourceBtns.forEach(function(btn){
+    btn.addEventListener('click', function(){ setSource(btn.dataset.source); });
+  });
+
+  keyBtns.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var k = btn.dataset.key;
+      if (k === 'BACK') backspace();
+      else if (k === 'ENTER') submit();
+      else pushLetter(k);
+    });
+  });
+
+  hintBtn.addEventListener('click', function(){
+    if (solved) return;
+    locked = Math.min(ANSWER.length, locked + 1);
+    draft = '';
+    if (locked >= ANSWER.length){
+      solve();
+    } else {
+      feedbackEl.textContent = 'Free letter revealed.';
+      renderLetters();
+    }
+  });
+
+  replayBtn.addEventListener('click', function(){
+    solved = false;
+    locked = 0;
+    draft = '';
+    feedbackEl.textContent = '';
+    board.classList.remove('is-solved');
+    titleEl.textContent = 'Try a four-clue blank';
+    countEl.textContent = '4 / 5';
+    setSource('FOAM');
+    renderLetters();
+  });
+
+  document.addEventListener('keydown', function(e){
+    if (solved || e.metaKey || e.ctrlKey || e.altKey) return;
+    if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
+    if (e.key === 'Backspace'){
+      if (draft.length > 0){ e.preventDefault(); backspace(); }
+    } else if (e.key === 'Enter'){
+      if (draft.length > 0 || locked > 0){ e.preventDefault(); submit(); }
+    } else if (/^[a-zA-Z]$/.test(e.key)){
+      pushLetter(e.key.toUpperCase());
+    }
+  });
+
+  renderLetters();
+
+  var rail = document.getElementById('poster-rail');
+  var prev = document.getElementById('rail-prev');
+  var next = document.getElementById('rail-next');
+  function step(dir){
+    if (!rail) return;
+    var card = rail.querySelector('.poster-item');
+    var dist = card ? card.getBoundingClientRect().width + 20 : 300;
+    rail.scrollBy({ left: dir * dist, behavior: 'smooth' });
+  }
+  if (prev) prev.addEventListener('click', function(){ step(-1); });
+  if (next) next.addEventListener('click', function(){ step(1); });
+})();
+</script>
 </body>
 </html>
