@@ -3,10 +3,32 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Stillgrove — Independent Game Studio</title>
+<title>Stillgrove — Independent Game Studio Behind Wordstrand</title>
 <meta name="description" content="Stillgrove is an independent game studio. Makers of Wordstrand, a calm word-association puzzle out now on Android with iOS coming soon.">
 <meta name="theme-color" content="#131a15">
 <link rel="canonical" href="https://stillgrove.dev/">
+<meta property="og:site_name" content="Stillgrove">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://stillgrove.dev/#studio",
+      "name": "Stillgrove",
+      "url": "https://stillgrove.dev/",
+      "logo": "https://stillgrove.dev/apple-touch-icon.png"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://stillgrove.dev/#website",
+      "url": "https://stillgrove.dev/",
+      "name": "Stillgrove",
+      "publisher": { "@id": "https://stillgrove.dev/#studio" }
+    }
+  ]
+}
+</script>
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://stillgrove.dev/">
 <meta property="og:title" content="Stillgrove — Makers of Wordstrand">
@@ -143,6 +165,10 @@ footer .privacy-link:focus-visible{outline:2px solid var(--ink);outline-offset:4
   .release{transition:none}
 }
 </style>
+<noscript><style>
+  #splash{display:none}
+  .release{opacity:1;transform:none}
+</style></noscript>
 </head>
 <body>
   <div class="fireflies" id="fireflies" aria-hidden="true"></div>
@@ -156,7 +182,7 @@ footer .privacy-link:focus-visible{outline:2px solid var(--ink);outline-offset:4
   <main class="hero">
     <div id="splash" tabindex="0" role="button" aria-label="Stillgrove. Activate to replay the logo animation."></div>
     <div class="release">
-      <p class="release-line">Makers of <strong>Wordstrand</strong>, a calm word-association puzzle with no ads and no timers.</p>
+      <p class="release-line">Makers of <strong>Wordstrand: Word Association</strong>, a calm puzzle game with no ads and no timers.</p>
       <div class="cta-row">
         <a class="cta" href="/wordstrand/">Explore Wordstrand</a>
         <a class="cta-secondary" href="https://play.google.com/store/apps/details?id=com.stillgrove.wordstrand">Get it on Google Play</a>
