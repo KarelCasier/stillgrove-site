@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Wordstrand Privacy Policy — Stillgrove</title>
-<meta name="description" content="Wordstrand has no ads or accounts. Play statistics can include typed guesses. Play statistics and crash reports are on by default. Turn either off in Settings.">
+<meta name="description" content="How Wordstrand on Android, iPhone and iPad handles purchases, saves, statistics and crash reports. Learn how to change your privacy settings.">
 <meta name="theme-color" content="#131a15">
 <link rel="canonical" href="https://stillgrove.dev/wordstrand/privacy/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -83,17 +83,18 @@ footer p{max-width:68ch;margin:0 auto}
 </header>
 <main id="policy" tabindex="-1">
   <h1>Wordstrand privacy policy</h1>
-  <p class="updated">Last updated <time datetime="2026-12-15">15 December 2026</time></p>
+  <p class="updated">Last updated <time datetime="2026-12-18">18 December 2026</time></p>
   <div class="summary">
     <p><strong>Your progress and settings are saved on your device.</strong></p>
-    <p>Wordstrand is made by Karel Casier, working as Stillgrove. This policy covers the Android game distributed through Google Play. There is no Wordstrand account or advertising.</p>
-    <p><strong>Play statistics</strong> go to GameAnalytics and <strong>Crash reports</strong> go to Sentry. Both are <strong>on by default</strong> in the Google Play version. Turn either off in Settings.</p>
+    <p>Karel Casier makes Wordstrand under the name Stillgrove. This policy covers Wordstrand on Android, iPhone and iPad. The game has no ads and requires no Wordstrand account.</p>
+    <p><strong>Play statistics</strong> go to GameAnalytics to help us improve the puzzles. <strong>Crash reports</strong> go to Sentry to help us find and fix errors. Both are <strong>on by default</strong>. You can turn either off in the game under <strong>Settings → Help → Privacy</strong>.</p>
     <p>Statistics can include some wrong or partly right guesses. Neither service receives your save files.</p>
   </div>
   <nav aria-label="On this page">
     <ul>
       <li><a href="#play-data">Play data</a></li>
-      <li><a href="#purchases">Purchases</a></li>
+      <li><a href="#purchases">Google Play purchases</a></li>
+      <li><a href="#app-store-purchases">App Store purchases</a></li>
       <li><a href="#diagnostics">Crash reports</a></li>
       <li><a href="#gameplay-analytics">Play statistics</a></li>
       <li><a href="#privacy-choices">Your choices</a></li>
@@ -103,8 +104,10 @@ footer p{max-width:68ch;margin:0 auto}
   </nav>
   <section id="play-data" aria-labelledby="play-data-title">
     <h2 id="play-data-title">Progress and settings</h2>
-    <p>Wordstrand saves your progress and settings in the app's private storage. Android can back up or transfer these files, a summary for the Home screen and whether you've seen the reminder and review prompts. We cannot access your Android backup. Complete access is restored separately through Google Play and our verification service.</p>
+    <p>On Android, Wordstrand saves your progress and settings in the app's private storage. Android can back up or transfer these files, a summary for the Home screen and whether you've seen the reminder and review prompts. We cannot access your Android backup. Complete access is restored separately through Google Play and our verification service.</p>
+    <p>On iPhone and iPad, the game saves progress and settings on your device. Depending on your settings, an <a href="https://support.apple.com/en-us/108770">iCloud backup</a> or computer backup can include these files and whether you have seen the review prompt. Wordstrand asks the system to exclude downloaded puzzles, purchase caches and local statistics files from backups. We cannot access your backups. The game does not sync progress through iCloud.</p>
     <p>The game checks your answers on your device. It can fetch the current Daily puzzles and catalog updates from our servers without sending your saved progress. You can play downloaded and built-in puzzles offline.</p>
+    <p>If you use the Daily widget on iPhone or iPad, it can show your progress on the Home Screen or Lock Screen. The game and widget share a folder on your device, even if you haven’t added the widget. It holds the puzzle date, title and type, word counts, completion status, your appearance setting and drawings of current and upcoming puzzles. Wordstrand marks this folder for exclusion from backups. The widget reads the files locally and makes no network requests.</p>
   </section>
   <section id="purchases" aria-labelledby="purchases-title">
     <h2 id="purchases-title">Google Play purchases</h2>
@@ -113,6 +116,14 @@ footer p{max-width:68ch;margin:0 auto}
     <p>Our service stores an encrypted copy of the purchase token so we can check it again with Google Play. It also stores the installation ID, purchase status, technical identifiers and timestamps. The game keeps an encrypted record of access on your device and can temporarily save an unverified token there to finish an interrupted purchase. These records and the downloaded Complete pack stay out of Android backup.</p>
     <p>A pending payment unlocks nothing until it completes. Once verified and downloaded, Complete puzzles can be played offline. Tap <strong>Restore</strong> on the Complete screen to recover access with the same Play account. The game sends no progress, guesses or settings to Google Play Billing or to our purchase verification service.</p>
     <p>Google may show us order and buyer information through Play Console for purchase support and refunds. Play also processes technical diagnostics under <a href="https://policies.google.com/privacy">Google’s privacy policy</a>.</p>
+  </section>
+  <section id="app-store-purchases" aria-labelledby="app-store-purchases-title">
+    <h2 id="app-store-purchases-title">App Store purchases</h2>
+    <p>On iPhone and iPad, <strong>Wordstrand Complete</strong> is an optional one-time purchase. Apple handles payment under <a href="https://www.apple.com/legal/privacy/">Apple’s privacy policy</a>. We do not receive your card or bank details. This purchase does not support Family Sharing.</p>
+    <p>When you buy or restore Complete, Wordstrand sends Apple’s signed transaction, a random installation ID and the puzzle catalog version to Stillgrove’s verification service on Google Cloud over HTTPS. The transaction identifies the app, product, transaction, purchase date and whether it was a test purchase. Our service checks with Apple that the purchase is active, delivers the paid content and checks for refunds or misuse. It can recheck ownership when you return to the game, periodically or when Apple sends us a purchase update.</p>
+    <p>Our service stores an encrypted reference to the transaction, including its identifier and whether it was a test purchase. It also keeps the installation ID, purchase status, technical identifiers and timestamps. We use the reference for future checks. The purchase record does not retain the full signed transaction sent by the game. When Apple sends a purchase notification, we temporarily store the signed transaction from that notification in encrypted form until we process it.</p>
+    <p>The game keeps its record of access in the device’s Keychain. It configures this record for use on that device only. If a purchase is interrupted, the App Store can provide the transaction again so the game can finish verifying it.</p>
+    <p>Pending purchases, including requests awaiting approval through Ask to Buy, unlock once approved and verified. After the download finishes, you can play Complete offline. To recover access, use the same Apple Account and tap <strong>Restore</strong> on the Complete screen. Wordstrand does not send your saved progress, guesses or settings to Apple or Stillgrove as part of purchase verification.</p>
   </section>
   <section aria-labelledby="permissions-title">
     <h2 id="permissions-title">Permissions and connections</h2>
@@ -123,12 +134,18 @@ footer p{max-width:68ch;margin:0 auto}
       <li><strong>Internet and network state</strong> (<code>android.permission.INTERNET</code>, <code>android.permission.ACCESS_NETWORK_STATE</code>) support puzzle updates, Complete verification and downloads, play statistics, crash reports and Google Play billing. Downloaded and built-in puzzles work offline.</li>
       <li><strong>Notifications and restart</strong> (<code>android.permission.POST_NOTIFICATIONS</code>, <code>android.permission.RECEIVE_BOOT_COMPLETED</code>) let your phone schedule the Daily reminder and restore it after a restart. The reminder is off by default. Android 13 and later can ask permission when you enable it. Reports can include your reminder setting. Play statistics can record whether you allowed notifications.</li>
     </ul>
+    <p>On iPhone and iPad, you may see these permission requests when you use a feature.</p>
+    <ul>
+      <li><strong>Notifications</strong> let your iPhone or iPad schedule the Daily reminder. The reminder is off by default. iOS asks permission the first time you enable it. The reminder is scheduled on your device, and Wordstrand uses no push notifications. Reports can include your reminder setting. Play statistics can record whether you allowed notifications.</li>
+      <li><strong>Adding to Photos</strong> lets you save a shared result card to your photo library if you choose Save Image. It does not let the game see your photos.</li>
+    </ul>
     <p>Wordstrand does not ask for your location, contacts, files, camera or microphone.</p>
   </section>
   <section id="diagnostics" aria-labelledby="diagnostics-title">
     <h2 id="diagnostics-title">Diagnostics and bug reports</h2>
     <p>Wordstrand can send <a href="https://sentry.io/privacy/">Sentry</a> a technical report about a crash or game error. On Android, it can also report when Wordstrand stops responding while reporting is on. It skips earlier incidents. Turning <strong>Crash reports</strong> off in Settings stops new reports. Wordstrand then tries to clear pending reports from the device. This cannot recall reports already sent.</p>
-    <p>Reports can include the game and puzzle versions, device and system details, random session or installation identifiers, where an error occurred in the code, recent screens and game settings. Settings can include the state of both privacy switches. Sentry can also receive technical session data to measure stability.</p>
+    <p>On iPhone and iPad, Wordstrand disables Sentry’s app hang reporting. When you turn Crash reports off there, waiting reports are held back and deleted before reporting can start again. If you turn Crash reports off and on again without closing the game, crash reporting starts again the next time you open the game. Reports of game errors start again at once.</p>
+    <p>Reports can include the game and puzzle versions, device and system details, random session or installation identifiers, where an error occurred in the code, recent screens and game settings. Settings can include the state of both privacy switches. Sentry can also receive technical session data to measure stability. On iPhone and iPad, Wordstrand does not send this session data.</p>
     <p>Wordstrand replaces ordinary error messages with fixed descriptions. We do not intentionally attach logs, screenshots, variables, guesses, saves, purchase details or Android thread dumps. File paths can include installation folders or computer usernames. A severe crash can include part of the app's memory, which we cannot filter.</p>
     <p>Local recovery messages and diagnostic logs stay on your device. Google Play and Android may separately process crash and device diagnostics according to your device settings and <a href="https://policies.google.com/privacy">Google’s privacy policy</a>.</p>
     <p>Report a bug opens your email app with a draft that includes the game version and build, device model, operating system, appearance and keyboard settings, and the level if one is open. You can review or remove those details before sending. Your email address and the details you send help us respond and investigate your request. Keep passwords and payment details out of the message.</p>
@@ -141,31 +158,34 @@ footer p{max-width:68ch;margin:0 auto}
     <p>We count plays, finishes, time spent, guesses, hints and their outcomes. Board identifiers and word numbers tell us which puzzles and blanks players tried. Other statistics cover the tutorial, settings, navigation, reminder permissions, use of the share buttons, views of the Complete offer and purchase or Restore outcomes such as success or cancellation.</p>
     <p>Technical summaries cover loading times, slow frames, memory use, save failures, puzzle updates and discarded statistics. When both switches are on, we can also count errors by type. Reports identify the build and its intended audience.</p>
     <p>GameAnalytics adds random installation and session identifiers, timestamps, game version, device and system details, network type and session length. It may report its own technical errors. The installation identifier groups events from the same installation. GameAnalytics sees your connection's IP address and may infer your country from it.</p>
-    <p>Wordstrand doesn’t ask for your name or email. Statistics exclude clues, save files, prices, payment details, purchase tokens, order numbers, billing records, advertising identifiers, screenshots and recordings.</p>
+    <p>On iPhone and iPad, the game creates the random installation identifier and keeps it in the app’s own storage. The GameAnalytics software in the game may also send the identifier that Apple gives to one developer’s apps on a device (the vendor identifier).</p>
+    <p>Wordstrand does not ask for your name or email to play. We exclude clues, saved games, prices, payment information, transaction details, purchase tokens, advertising identifiers, screenshots and recordings from the play events we send.</p>
+    <p>On iPhone and iPad, Wordstrand does not ask for permission to track you across other companies’ apps or websites. The GameAnalytics software lists <code>tracking.gameanalytics.com</code> as a tracking domain in its privacy declaration. You can disable play statistics in the game independently of your device’s privacy settings.</p>
     <p>GameAnalytics can store events on your device while you’re offline and send them when you reconnect. You can keep playing and saving offline.</p>
-    <p>Turning statistics off stops the game from recording new events and asks GameAnalytics to stop sending. Events already in transit may arrive. Events waiting on your device can be sent if you turn statistics back on.</p>
+    <p>Turning statistics off stops the game from recording new events and asks GameAnalytics to stop sending. Events already in transit may arrive. On Android, events waiting on your device can be sent if you turn statistics back on. On iPhone and iPad, the game deletes waiting events before statistics can start again. If you turn statistics off and on again there without closing the game, they start again the next time you open the game.</p>
   </section>
   <section id="privacy-choices" aria-labelledby="privacy-choices-title">
     <h2 id="privacy-choices-title">Your privacy choices</h2>
     <p>You can turn <strong>Play statistics</strong> and <strong>Crash reports</strong> on or off independently in Settings. Older versions may call Play statistics “Gameplay analytics”.</p>
-    <p>The update to the new save format starts a fresh game. Progress and settings from the previous format do not carry over. Both privacy switches start on again. If you previously turned either one off, turn it off again in Settings. The new save keeps your choices across updates. You can restore Wordstrand Complete through Google Play.</p>
+    <p>On Android, the update to the new save format starts a fresh game. Progress and settings from the previous format do not carry over. Both privacy switches start on again. If you previously turned either one off, turn it off again in Settings. The new save keeps your choices across updates. You can restore Wordstrand Complete through Google Play.</p>
     <p>If a version of Wordstrand has no configuration for one of these services, it sends nothing to that service, regardless of the switch setting.</p>
-    <p>You can play, buy Wordstrand Complete and restore purchases with both optional services off. Google Play and our verification service still process the information needed to check purchases and restore access.</p>
+    <p>You can play, buy Complete and restore purchases with both optional services off. Stillgrove and the store you use (Google Play or the App Store) still process the information needed to verify purchases and restore access.</p>
   </section>
   <section id="deletion" aria-labelledby="deletion-title">
     <h2 id="deletion-title">Retention, deletion and security</h2>
-    <p>Local progress and settings remain until you clear the app’s storage in Android settings or uninstall it. Doing so removes your local game data, including the ownership cache, local analytics record and cached telemetry. If Android has a backup, it can restore backed-up progress and settings separately. Manage that backup through your Google account and device backup controls. Uninstalling the game leaves the backup in place. Choosing Restore in Wordstrand recovers Complete access through Google Play. It does not restore your played boards.</p>
+    <p>On Android, local progress and settings remain until you clear the app’s storage or uninstall it. Doing so removes your local game data, including the ownership cache, local analytics record and cached telemetry. If Android has a backup, it can restore backed-up progress and settings separately. Manage that backup through your Google account and device backup controls. Uninstalling the game leaves the backup in place. Choosing Restore in Wordstrand recovers Complete access through Google Play. It does not restore your played boards.</p>
+    <p>On iPhone and iPad, deleting Wordstrand removes the game’s local files, including saved progress, settings and queued reports. Backups can remain after deletion and may restore your progress and settings. You can manage backups in your device or computer settings. The <strong>Restore</strong> button in Wordstrand recovers purchases only.</p>
     <p>We keep support correspondence only as long as needed to respond, resolve the enquiry and meet applicable legal obligations. You can request deletion of correspondence by emailing <a href="mailto:support@stillgrove.dev">support@stillgrove.dev</a>. There is no Wordstrand player account to delete.</p>
     <p>Sentry error reports can be retained for up to 90 days during the initial service trial, then 30 days on the free Developer plan. We do not keep a separate archive of these reports. To request deletion, email <a href="mailto:support@stillgrove.dev">support@stillgrove.dev</a> with the approximate report date, game version and device model so we can try to locate the report. Because reports have no named player account, we may be unable to identify a particular report from an email address alone. Turning reporting off or uninstalling does not delete reports already delivered to Sentry.</p>
     <p>GameAnalytics retention and available detail vary by event type and age under its <a href="https://docs.gameanalytics.com/event-tracking-and-integrations/data-retention-and-limits/data-retention-practices/">published retention practices</a>. A short dashboard lookback does not mean that all underlying data has been deleted. We do not export or keep a separate archive of these analytics. Contact <a href="mailto:support@stillgrove.dev">support@stillgrove.dev</a> about access or deletion. We may need your help identifying records tied to a random installation identifier. Switching analytics off or uninstalling does not remove previously delivered data.</p>
-    <p><strong>Complete purchase records.</strong> Uninstalling removes the local access record. Our service keeps purchase and installation records so it can restore permanent purchases, check ownership and prevent access after refunds. These records have no automatic deletion date and can remain after a refund. Temporary download sessions expire after five minutes.</p>
+    <p><strong>Complete purchase records.</strong> On Android, uninstalling removes the local access record. On iPhone and iPad, the record is in the device’s Keychain, which iOS can keep after the app is deleted. The game deletes a leftover record the first time it looks for one after a new install, and access then comes back only by checking the purchase with the App Store again. Our service keeps purchase and installation records so it can restore permanent purchases, check ownership and prevent access after refunds. These records have no automatic deletion date and can remain after a refund. Temporary download sessions expire after five minutes.</p>
     <p>To request access or deletion, email <a href="mailto:support@stillgrove.dev">support@stillgrove.dev</a> with the approximate purchase date and the game version. Please do not send card details, passwords or purchase tokens. We may need more information to locate and verify your request. We may need to keep records to honour purchases, manage refunds, prevent misuse or meet legal obligations.</p>
-    <p>Uninstalling does not delete Google’s purchase or diagnostic records. Google manages their retention and deletion under its own privacy policy and account controls. Any purchase-support or financial records we keep are retained only as needed for those purposes and applicable legal obligations. Those obligations can limit what we can delete.</p>
-    <p>Game files use Android’s private app storage. Google Play handles payments and Stillgrove verifies purchases. Email is delivered by the email providers involved in your message. This policy page is served over HTTPS.</p>
+    <p>Uninstalling does not delete Google’s purchase or diagnostic records. Google manages their retention and deletion under its own privacy policy and account controls. On iPhone and iPad, deleting the app does not delete Apple’s purchase records. Apple manages them under <a href="https://www.apple.com/legal/privacy/">its own privacy policy</a> and account controls. Any purchase-support or financial records we keep are retained only as needed for those purposes and applicable legal obligations. Those obligations can limit what we can delete.</p>
+    <p>Game files use Android’s private app storage. Google Play handles payments and Stillgrove verifies purchases. On iPhone and iPad, game files use the app’s own storage, which iOS keeps apart from other apps, and the App Store handles payments. Email is delivered by the email providers involved in your message. This policy page is served over HTTPS.</p>
   </section>
   <section aria-labelledby="children-title">
     <h2 id="children-title">Children</h2>
-    <p>The game does not create player accounts or ask players for personal details. Optional purchases are subject to Google Play’s account, payment and parental controls.</p>
+    <p>The game does not create player accounts or ask players for personal details. Optional purchases are subject to Google Play’s account, payment and parental controls. On iPhone and iPad, they are subject to the Apple Account’s own controls, such as Ask to Buy and Screen Time.</p>
   </section>
   <section aria-labelledby="website-title">
     <h2 id="website-title">This policy page</h2>
