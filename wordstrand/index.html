@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Wordstrand: Word Association — A Word Puzzle Game by Stillgrove</title>
-<meta name="description" content="Follow linked clues to find missing words. Play 15 levels and this week’s Daily puzzles free on Android. Coming to iPhone and iPad.">
+<meta name="description" content="Follow linked clues to find missing words. Play 15 levels and this week’s Daily puzzles free on iPhone, iPad and Android.">
+<meta name="apple-itunes-app" content="app-id=6849203478">
 <meta name="theme-color" content="#0b1822">
 <link rel="canonical" href="https://stillgrove.dev/wordstrand/">
 <meta property="og:site_name" content="Stillgrove">
@@ -16,10 +17,10 @@
   "name": "Wordstrand: Word Association",
   "alternateName": "Wordstrand",
   "url": "https://stillgrove.dev/wordstrand/",
-  "operatingSystem": "Android",
+  "operatingSystem": ["iOS", "iPadOS", "Android"],
   "applicationCategory": "GameApplication",
   "applicationSubCategory": "Word game",
-  "description": "Follow clues from word to word across 32 worlds. Play the first 15 levels and this week’s Daily puzzles free. No ads or timers.",
+  "description": "Follow clues from word to word across 32 worlds. Play the first 15 levels and this week’s Daily puzzles free on iPhone, iPad and Android. No ads or timers.",
   "image": "https://stillgrove.dev/wordstrand/assets/og-wordstrand.png",
   "screenshot": "https://stillgrove.dev/wordstrand/assets/01-clues.webp",
   "publisher": {
@@ -28,28 +29,43 @@
     "name": "Stillgrove",
     "url": "https://stillgrove.dev/"
   },
-  "installUrl": "https://play.google.com/store/apps/details?id=com.stillgrove.wordstrand",
-  "sameAs": "https://play.google.com/store/apps/details?id=com.stillgrove.wordstrand",
-  "offers": {
-    "@type": "Offer",
-    "price": "0",
-    "priceCurrency": "USD",
-    "url": "https://play.google.com/store/apps/details?id=com.stillgrove.wordstrand",
-    "description": "Includes three free worlds and this week’s Daily puzzles. One optional purchase unlocks all 160 levels and the Daily archive."
-  }
+  "installUrl": [
+    "https://apps.apple.com/app/id6849203478",
+    "https://play.google.com/store/apps/details?id=com.stillgrove.wordstrand"
+  ],
+  "sameAs": [
+    "https://apps.apple.com/app/id6849203478",
+    "https://play.google.com/store/apps/details?id=com.stillgrove.wordstrand"
+  ],
+  "offers": [
+    {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD",
+      "url": "https://apps.apple.com/app/id6849203478",
+      "description": "Includes three free worlds and this week’s Daily puzzles on iPhone and iPad. One optional purchase unlocks all 160 levels and the Daily archive."
+    },
+    {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD",
+      "url": "https://play.google.com/store/apps/details?id=com.stillgrove.wordstrand",
+      "description": "Includes three free worlds and this week’s Daily puzzles on Android. One optional purchase unlocks all 160 levels and the Daily archive."
+    }
+  ]
 }
 </script>
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://stillgrove.dev/wordstrand/">
 <meta property="og:title" content="Wordstrand: Word Association by Stillgrove">
-<meta property="og:description" content="What connects an elephant, a tree and a nose? Solve a web of word clues at your own pace. Play on Android now. Coming to iPhone and iPad.">
+<meta property="og:description" content="What connects an elephant, a tree and a nose? Solve a web of word clues at your own pace on iPhone, iPad and Android.">
 <meta property="og:image" content="https://stillgrove.dev/wordstrand/assets/og-wordstrand.png">
 <meta property="og:image:width" content="1024">
 <meta property="og:image:height" content="500">
 <meta property="og:image:alt" content="Wordstrand wordmark beside a connected word web with four clues pointing to a four-letter blank.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Wordstrand: Word Association by Stillgrove">
-<meta name="twitter:description" content="Solve linked word clues at your own pace. Play three worlds and this week’s Daily puzzles free on Android. Coming to iPhone and iPad.">
+<meta name="twitter:description" content="Solve linked word clues at your own pace. Play three worlds and this week’s Daily puzzles free on iPhone, iPad and Android.">
 <meta name="twitter:image" content="https://stillgrove.dev/wordstrand/assets/og-wordstrand.png">
 <link rel="icon" href="/wordstrand/assets/icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="/wordstrand/assets/icon-192.png">
@@ -530,8 +546,9 @@ h1{
 }
 .solve-actions{
   display:flex;
+  flex-wrap:wrap;
   align-items:center;
-  gap:10px;
+  gap:8px;
 }
 .btn-replay{
   min-height:44px;
@@ -854,6 +871,10 @@ footer{
         </p>
 
         <div class="actions">
+          <a class="btn-primary" href="https://apps.apple.com/app/id6849203478">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.365 1.43c0 1.14-.465 2.22-1.225 3.015-.82.855-2.145 1.515-3.285 1.425-.135-1.11.405-2.295 1.155-3.045.825-.855 2.235-1.485 3.355-1.395zm4.545 15.69c-.435.99-.645 1.44-1.2 2.31-.78 1.2-1.875 2.7-3.24 2.715-1.215.015-1.53-.795-3.18-.78-1.65.015-1.995.795-3.21.78-1.365-.015-2.4-1.365-3.18-2.565-2.19-3.36-2.415-7.305-1.065-9.39.96-1.485 2.475-2.355 3.9-2.355 1.455 0 2.37.795 3.57.795 1.17 0 1.875-.795 3.555-.795 1.275 0 2.61.69 3.57 1.89-3.135 1.725-2.625 6.21.48 7.395z"/></svg>
+            <span>Download on the App Store</span>
+          </a>
           <a class="btn-primary" href="https://play.google.com/store/apps/details?id=com.stillgrove.wordstrand&amp;referrer=utm_source%3Dstillgrove.dev%26utm_medium%3Dwebsite%26utm_campaign%3Dwordstrand">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.61 1.814L13.793 12 3.61 22.186a1.75 1.75 0 0 1-.61-1.335V3.149c0-.517.224-.995.61-1.335zm11.24 11.24l2.707 2.707-11.21 6.382 8.503-9.089zm3.816-2.172l2.14 1.219c.88.5.88 1.798 0 2.298l-2.14 1.219-2.99-2.99 2.99-2.746zm-3.816-1.936L6.347 1.857l11.21 6.382-2.707 2.707z"/></svg>
             <span>Get it on Google Play</span>
@@ -867,9 +888,9 @@ footer{
         <div class="platform-note">
           <span class="ios-pill">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.365 1.43c0 1.14-.465 2.22-1.225 3.015-.82.855-2.145 1.515-3.285 1.425-.135-1.11.405-2.295 1.155-3.045.825-.855 2.235-1.485 3.355-1.395zm4.545 15.69c-.435.99-.645 1.44-1.2 2.31-.78 1.2-1.875 2.7-3.24 2.715-1.215.015-1.53-.795-3.18-.78-1.65.015-1.995.795-3.21.78-1.365-.015-2.4-1.365-3.18-2.565-2.19-3.36-2.415-7.305-1.065-9.39.96-1.485 2.475-2.355 3.9-2.355 1.455 0 2.37.795 3.57.795 1.17 0 1.875-.795 3.555-.795 1.275 0 2.61.69 3.57 1.89-3.135 1.725-2.625 6.21.48 7.395z"/></svg>
-            <span>iOS coming soon</span>
+            <span>Out now on iOS &amp; iPadOS</span>
           </span>
-          <span>On iPhone or iPad? <a href="mailto:support@stillgrove.dev?subject=Wordstrand%20for%20iOS&amp;body=Hi%2C%20please%20let%20me%20know%20when%20Wordstrand%20launches%20on%20iOS.">Ask for a launch heads-up</a></span>
+          <span>Free to start on iPhone, iPad, and Android — no ads, no timers, no account.</span>
         </div>
       </div>
 
@@ -933,7 +954,8 @@ footer{
             <p class="solve-meta">Try the first 15 levels and this week’s Daily puzzles free.</p>
             <div class="solve-actions">
               <button class="btn-replay" type="button" id="replay-btn">Replay</button>
-              <a class="btn-solve-play" href="https://play.google.com/store/apps/details?id=com.stillgrove.wordstrand&amp;referrer=utm_source%3Dstillgrove.dev%26utm_medium%3Dwebsite%26utm_campaign%3Dwordstrand">Play on Android</a>
+              <a class="btn-solve-play" href="https://apps.apple.com/app/id6849203478">App Store</a>
+              <a class="btn-solve-play" href="https://play.google.com/store/apps/details?id=com.stillgrove.wordstrand&amp;referrer=utm_source%3Dstillgrove.dev%26utm_medium%3Dwebsite%26utm_campaign%3Dwordstrand">Google Play</a>
             </div>
           </div>
         </div>
@@ -1054,7 +1076,7 @@ footer{
         </div>
         <div class="spec-item">
           <h3>Which devices can I play on?</h3>
-          <p>You can play on Android phones and tablets today. We’re testing Wordstrand on iPhone and iPad ahead of its App Store release. You can enlarge the text to 125%, choose an easy-reading font, and turn on high contrast or reduced motion.</p>
+          <p>You can play on iPhone, iPad, and Android phones and tablets, including Apple Pencil and hardware keyboard support on iPad. You can enlarge the text to 125%, choose an easy-reading font, and turn on high contrast or reduced motion.</p>
         </div>
       </div>
     </div>
@@ -1069,8 +1091,12 @@ footer{
           <span class="wordmark">WORDSTRAND</span>
         </div>
         <h2 id="download-heading">Start with three free worlds.</h2>
-        <p>Get Wordstrand on your Android phone or tablet and try today’s puzzle.</p>
+        <p>Get Wordstrand on iPhone, iPad, or Android and try today’s puzzle.</p>
         <div class="actions">
+          <a class="btn-primary" href="https://apps.apple.com/app/id6849203478">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.365 1.43c0 1.14-.465 2.22-1.225 3.015-.82.855-2.145 1.515-3.285 1.425-.135-1.11.405-2.295 1.155-3.045.825-.855 2.235-1.485 3.355-1.395zm4.545 15.69c-.435.99-.645 1.44-1.2 2.31-.78 1.2-1.875 2.7-3.24 2.715-1.215.015-1.53-.795-3.18-.78-1.65.015-1.995.795-3.21.78-1.365-.015-2.4-1.365-3.18-2.565-2.19-3.36-2.415-7.305-1.065-9.39.96-1.485 2.475-2.355 3.9-2.355 1.455 0 2.37.795 3.57.795 1.17 0 1.875-.795 3.555-.795 1.275 0 2.61.69 3.57 1.89-3.135 1.725-2.625 6.21.48 7.395z"/></svg>
+            <span>Download on the App Store</span>
+          </a>
           <a class="btn-primary" href="https://play.google.com/store/apps/details?id=com.stillgrove.wordstrand&amp;referrer=utm_source%3Dstillgrove.dev%26utm_medium%3Dwebsite%26utm_campaign%3Dwordstrand">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.61 1.814L13.793 12 3.61 22.186a1.75 1.75 0 0 1-.61-1.335V3.149c0-.517.224-.995.61-1.335zm11.24 11.24l2.707 2.707-11.21 6.382 8.503-9.089zm3.816-2.172l2.14 1.219c.88.5.88 1.798 0 2.298l-2.14 1.219-2.99-2.99 2.99-2.746zm-3.816-1.936L6.347 1.857l11.21 6.382-2.707 2.707z"/></svg>
             <span>Get it on Google Play</span>
@@ -1081,11 +1107,11 @@ footer{
       <aside class="ios-panel" aria-labelledby="ios-heading">
         <div class="ios-panel-head">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.365 1.43c0 1.14-.465 2.22-1.225 3.015-.82.855-2.145 1.515-3.285 1.425-.135-1.11.405-2.295 1.155-3.045.825-.855 2.235-1.485 3.355-1.395zm4.545 15.69c-.435.99-.645 1.44-1.2 2.31-.78 1.2-1.875 2.7-3.24 2.715-1.215.015-1.53-.795-3.18-.78-1.65.015-1.995.795-3.21.78-1.365-.015-2.4-1.365-3.18-2.565-2.19-3.36-2.415-7.305-1.065-9.39.96-1.485 2.475-2.355 3.9-2.355 1.455 0 2.37.795 3.57.795 1.17 0 1.875-.795 3.555-.795 1.275 0 2.61.69 3.57 1.89-3.135 1.725-2.625 6.21.48 7.395z"/></svg>
-          <h3 id="ios-heading">iOS coming soon</h3>
+          <h3 id="ios-heading">Built for iPhone &amp; iPad</h3>
         </div>
-        <p>We’re testing the iPhone and iPad edition now. Send us a note if you’d like one email when Wordstrand is available on the App Store.</p>
-        <a href="mailto:support@stillgrove.dev?subject=Wordstrand%20for%20iOS&amp;body=Hi%2C%20please%20let%20me%20know%20when%20Wordstrand%20launches%20on%20iOS.">
-          <span>Request an iOS launch email</span>
+        <p>Includes Home Screen and Lock Screen Daily widgets, 120 Hz ProMotion ink, Split View, and Apple Pencil Scribble, hover, and shortcuts on iPad.</p>
+        <a href="https://apps.apple.com/app/id6849203478">
+          <span>Open on the App Store</span>
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
         </a>
       </aside>
@@ -1099,6 +1125,7 @@ footer{
       <img src="/brand/stillgrove-horizontal-on-dark.svg" alt="Stillgrove" width="128" height="32">
     </a>
     <div class="foot-links">
+      <a href="https://apps.apple.com/app/id6849203478">App Store</a>
       <a href="https://play.google.com/store/apps/details?id=com.stillgrove.wordstrand&amp;referrer=utm_source%3Dstillgrove.dev%26utm_medium%3Dwebsite%26utm_campaign%3Dwordstrand">Google Play</a>
       <a href="#faq">FAQ</a>
       <a href="/wordstrand/privacy/">Privacy and data deletion</a>
