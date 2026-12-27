@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Wordstrand: Word Association — A Word Puzzle Game by Stillgrove</title>
-<meta name="description" content="Follow linked clues to find missing words. Play 15 levels and this week’s Daily puzzles free on iPhone, iPad and Android.">
+<title>Wordstrand: a word association game by Stillgrove</title>
+<meta name="description" content="Type a word that fits and fill in a web of linked words. 107 webs, seven of them free, and a new Daily every day. No ads, no timer, no tokens.">
 <meta name="apple-itunes-app" content="app-id=6849203478">
 <meta name="theme-color" content="#0b1822">
 <link rel="canonical" href="https://stillgrove.dev/wordstrand/">
@@ -17,12 +17,16 @@
   "name": "Wordstrand: Word Association",
   "alternateName": "Wordstrand",
   "url": "https://stillgrove.dev/wordstrand/",
-  "operatingSystem": ["iOS", "iPadOS", "Android"],
+  "operatingSystem": [
+    "Android",
+    "iOS",
+    "iPadOS"
+  ],
   "applicationCategory": "GameApplication",
   "applicationSubCategory": "Word game",
-  "description": "Follow clues from word to word across 32 worlds. Play the first 15 levels and this week’s Daily puzzles free on iPhone, iPad and Android. No ads or timers.",
-  "image": "https://stillgrove.dev/wordstrand/assets/og-wordstrand.png",
-  "screenshot": "https://stillgrove.dev/wordstrand/assets/01-clues.webp",
+  "description": "Type a word that fits and fill in a web of linked words. 107 webs, seven of them free, and a new Daily every day. No ads, no timer, no tokens.",
+  "image": "https://stillgrove.dev/wordstrand/assets/og-wordstrand-2.png",
+  "screenshot": "https://stillgrove.dev/wordstrand/assets/01-riddle.webp",
   "publisher": {
     "@type": "Organization",
     "@id": "https://stillgrove.dev/#studio",
@@ -30,45 +34,46 @@
     "url": "https://stillgrove.dev/"
   },
   "installUrl": [
-    "https://apps.apple.com/app/id6849203478",
-    "https://play.google.com/store/apps/details?id=com.stillgrove.wordstrand"
+    "https://play.google.com/store/apps/details?id=com.stillgrove.wordstrand",
+    "https://apps.apple.com/app/id6849203478"
   ],
   "sameAs": [
-    "https://apps.apple.com/app/id6849203478",
-    "https://play.google.com/store/apps/details?id=com.stillgrove.wordstrand"
+    "https://play.google.com/store/apps/details?id=com.stillgrove.wordstrand",
+    "https://apps.apple.com/app/id6849203478"
   ],
   "offers": [
     {
       "@type": "Offer",
       "price": "0",
       "priceCurrency": "USD",
-      "url": "https://apps.apple.com/app/id6849203478",
-      "description": "Includes three free worlds and this week’s Daily puzzles on iPhone and iPad. One optional purchase unlocks all 160 levels and the Daily archive."
+      "url": "https://play.google.com/store/apps/details?id=com.stillgrove.wordstrand",
+      "description": "Seven free webs and the last seven Dailies on Android. One optional purchase opens all 107 webs and every past Daily."
     },
     {
       "@type": "Offer",
       "price": "0",
       "priceCurrency": "USD",
-      "url": "https://play.google.com/store/apps/details?id=com.stillgrove.wordstrand",
-      "description": "Includes three free worlds and this week’s Daily puzzles on Android. One optional purchase unlocks all 160 levels and the Daily archive."
+      "url": "https://apps.apple.com/app/id6849203478",
+      "description": "Version 1.1 on iPhone and iPad: three free worlds and this week’s Daily puzzles. One optional purchase opens all 160 levels and the Daily archive."
     }
   ]
 }
 </script>
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://stillgrove.dev/wordstrand/">
-<meta property="og:title" content="Wordstrand: Word Association by Stillgrove">
-<meta property="og:description" content="What connects an elephant, a tree and a nose? Solve a web of word clues at your own pace on iPhone, iPad and Android.">
-<meta property="og:image" content="https://stillgrove.dev/wordstrand/assets/og-wordstrand.png">
+<meta property="og:title" content="Wordstrand: a word association game by Stillgrove">
+<meta property="og:description" content="BUTTER, COFFEE and GLASS all go with one word of four letters. The clue says “The date says it’s fine. Your nose isn’t so sure.”">
+<meta property="og:image" content="https://stillgrove.dev/wordstrand/assets/og-wordstrand-2.png">
 <meta property="og:image:width" content="1024">
 <meta property="og:image:height" content="500">
-<meta property="og:image:alt" content="Wordstrand wordmark beside a connected word web with four clues pointing to a four-letter blank.">
+<meta property="og:image:alt" content="The name Wordstrand on a deep teal pill, over a broad stroke of teal brush ink and a teal coffee stain.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Wordstrand: Word Association by Stillgrove">
-<meta name="twitter:description" content="Solve linked word clues at your own pace. Play three worlds and this week’s Daily puzzles free on iPhone, iPad and Android.">
-<meta name="twitter:image" content="https://stillgrove.dev/wordstrand/assets/og-wordstrand.png">
+<meta name="twitter:title" content="Wordstrand: a word association game by Stillgrove">
+<meta name="twitter:description" content="Type a word that fits and fill in a web of linked words. 107 webs, seven of them free, and a new Daily every day. No ads, no timer, no tokens.">
+<meta name="twitter:image" content="https://stillgrove.dev/wordstrand/assets/og-wordstrand-2.png">
 <link rel="icon" href="/wordstrand/assets/icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="/wordstrand/assets/icon-192.png">
+
 <style>
 @font-face{
   font-family:'Open Sans';
@@ -96,7 +101,6 @@
   --field:#0b1822;
   --field-deep:#071118;
   --band-1:#0e1f2c;
-  --band-2:#122736;
   --sheet:#132530;
   --vessel:#1d3b49;
   --vessel-hover:#25495a;
@@ -108,7 +112,6 @@
   --ink-muted:#9ab7c1;
   --ink-on-accent:#071922;
   --rule:#1d3644;
-  --warn-ink:#f2c97d;
   --ease-out:cubic-bezier(0.16, 1, 0.3, 1);
   --max:1160px;
 }
@@ -229,7 +232,6 @@ h1{
   max-width:48ch;
   margin-bottom:32px;
 }
-.lead strong{color:var(--ink);font-weight:500}
 
 .actions{
   display:flex;
@@ -293,25 +295,13 @@ h1{
   font-size:.92rem;
   color:var(--ink-muted);
 }
-.ios-pill{
-  display:inline-flex;
-  align-items:center;
-  gap:7px;
-  padding:5px 12px;
-  border-radius:999px;
-  background:var(--sheet);
-  border:1px solid var(--rule);
-  color:var(--ink);
-  font-weight:500;
-  font-size:.86rem;
-}
 .platform-note a{
   color:var(--selected-hover);
   font-weight:500;
 }
 .platform-note a:hover{color:var(--ink)}
 
-/* Interactive Mini-Board (Hero Right) */
+/* A piece of a web to play (hero, right) */
 .board-shell{
   position:relative;
   background:var(--field-deep);
@@ -326,7 +316,7 @@ h1{
   display:flex;
   align-items:center;
   justify-content:space-between;
-  padding:16px 20px 8px;
+  padding:16px 20px 4px;
   font-size:.88rem;
 }
 .board-title{font-weight:600;color:var(--ink);letter-spacing:-.01em}
@@ -335,7 +325,7 @@ h1{
 .web-stage{
   position:relative;
   width:100%;
-  aspect-ratio:420 / 264;
+  aspect-ratio:420 / 330;
   user-select:none;
 }
 .web-strands{
@@ -347,171 +337,147 @@ h1{
 }
 .strand-path{
   fill:none;
-  stroke:var(--solved);
-  stroke-width:3.2;
+  stroke:var(--vessel);
+  stroke-width:3.4;
   stroke-linecap:round;
-  opacity:.72;
-  transition:stroke .4s var(--ease-out), opacity .4s var(--ease-out), stroke-width .4s var(--ease-out);
+  transition:stroke .5s var(--ease-out), opacity .4s var(--ease-out);
 }
-.strand-path.active{
-  stroke:var(--selected-hover);
-  opacity:1;
-  stroke-width:4;
-}
-.board-shell.is-solved .strand-path{
-  stroke:var(--selected-hover);
-  opacity:1;
-  stroke-width:3.8;
-}
+.strand-path.is-hidden{opacity:0}
+.strand-path.is-found{stroke:var(--solved)}
+.strand-path.active{stroke:var(--selected-hover)}
+.board-shell.is-solved .strand-path{stroke:var(--selected)}
 
 .node{
   position:absolute;
   transform:translate(-50%,-50%);
-  height:40px;
-  padding:0 16px;
+  height:38px;
+  padding:0 15px;
   border-radius:999px;
   border:0;
-  background:var(--solved);
+  background:var(--vessel);
   color:var(--ink);
   font-family:'Ink Vessel',sans-serif;
-  font-size:1.02rem;
-  letter-spacing:.09em;
+  font-size:1rem;
+  letter-spacing:.08em;
+  white-space:nowrap;
+  overflow:hidden;
   display:inline-flex;
   align-items:center;
   justify-content:center;
   cursor:pointer;
-  transition:background-color .22s var(--ease-out), box-shadow .22s var(--ease-out);
+  transition:background-color .22s var(--ease-out), opacity .4s var(--ease-out);
 }
-.node:hover{
-  background:var(--selected);
-  color:var(--ink-on-accent);
-}
+/* (A pill is less than 44 px high: what it takes a finger on is larger.) */
+.node::after{content:'';position:absolute;inset:-4px}
+.node:hover{background:var(--vessel-hover)}
+.node.is-hidden{opacity:0;visibility:hidden}
+.node.is-found{background:var(--solved);cursor:default}
 .node[aria-pressed="true"]{
-  background:var(--selected-hover);
-  color:var(--ink-on-accent);
-}
-.node-target{
-  min-width:118px;
-  height:44px;
-  padding:0 18px;
   background:var(--selected);
   color:var(--ink-on-accent);
-  box-shadow:inset 0 0 0 2.5px var(--field-deep), inset 0 0 0 4.5px var(--rim);
-  overflow:hidden;
-  cursor:default;
+  box-shadow:0 0 0 2.5px var(--rim);
 }
-.node-target:hover{
-  background:var(--selected);
-  color:var(--ink-on-accent);
-}
-.node-target .target-fill{
+.node-fill{
   position:absolute;
   inset:0;
   border-radius:inherit;
-  background:var(--solved);
-  clip-path:circle(0% at 50% 50%);
-  transition:clip-path .72s var(--ease-out);
+  background:var(--selected-hover);
+  clip-path:circle(0% at 0% 50%);
   pointer-events:none;
 }
-.board-shell.is-solved .node-target{
-  color:var(--ink);
-  box-shadow:none;
+.node.is-landing .node-fill{
+  clip-path:circle(130% at 0% 50%);
+  opacity:0;
+  transition:clip-path .7s var(--ease-out), opacity .6s ease .5s;
 }
-.board-shell.is-solved .node-target .target-fill{
-  clip-path:circle(120% at 50% 50%);
-}
-.node-target .target-letters{
-  position:relative;
-  z-index:2;
-  display:inline-flex;
-  align-items:center;
-  gap:7px;
-}
-.slot-char{
+.node-text{position:relative;z-index:1}
+/* A letter not known yet: a dot, and on the picked blank a dash. */
+.node-text i,.dock-word i{
   display:inline-block;
-  min-width:.82ch;
-  text-align:center;
+  width:5px;height:5px;
+  margin:0 4px;
+  border-radius:3px;
+  background:currentColor;
+  vertical-align:middle;
 }
-.slot-char.is-empty{opacity:.85}
-.slot-char.is-locked{text-decoration:underline;text-underline-offset:4px}
-
-.node-target.shake{animation:refuse .34s ease}
+.node[aria-pressed="true"] i,.dock-word i{width:11px;height:3px;margin:0 2.5px}
+.node.shake{animation:refuse .34s ease}
 @keyframes refuse{
   0%,100%{transform:translate(-50%,-50%)}
   25%{transform:translate(calc(-50% - 5px),-50%)}
   75%{transform:translate(calc(-50% + 5px),-50%)}
 }
 
-/* Board dock */
+/* Its dock */
 .board-dock{
   background:var(--sheet);
   border-top:1px solid var(--rule);
   border-radius:20px 20px 0 0;
-  padding:16px 18px 18px;
+  padding:14px 14px 16px;
+  display:grid;
 }
-.clue-text{
+.dock-top{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  min-height:44px;
+}
+.dock-word{
+  flex-shrink:0;
+  padding:5px 13px;
+  border-radius:999px;
+  background:var(--selected);
+  color:var(--ink-on-accent);
+  font-family:'Ink Vessel',sans-serif;
+  letter-spacing:.08em;
+  line-height:1.4;
+  min-height:32px;
+}
+.dock-with{
+  flex:1;
+  min-width:0;
+  font-size:.84rem;
+  line-height:1.35;
+  color:var(--ink-muted);
+}
+.src-pill{
+  flex-shrink:0;
+  min-height:44px;
+  padding:0 16px;
+  border-radius:999px;
+  border:0;
+  background:var(--vessel);
+  color:var(--ink);
+  font-family:inherit;
+  font-size:.88rem;
+  font-weight:600;
+  cursor:pointer;
+  transition:background-color .18s ease;
+}
+.src-pill:hover{background:var(--vessel-hover)}
+.dock-line{
   font-size:.95rem;
   line-height:1.45;
   color:var(--ink);
   min-height:2.9em;
-  margin-bottom:12px;
-}
-.clue-word{
-  color:var(--selected-hover);
-  font-weight:600;
-  letter-spacing:.02em;
-}
-.clue-feedback{
-  font-size:.82rem;
-  color:var(--warn-ink);
-  min-height:1.3em;
-  margin-top:-6px;
-  margin-bottom:10px;
-}
-.source-row{
-  display:flex;
-  flex-wrap:wrap;
-  align-items:center;
-  justify-content:space-between;
-  gap:10px;
-  margin-bottom:14px;
-}
-.source-hint{
-  font-size:.82rem;
-  color:var(--ink-muted);
-}
-.src-pill{
-  min-height:36px;
-  padding:0 14px;
-  border-radius:999px;
-  border:1px solid var(--solved);
-  background:transparent;
-  color:var(--selected-hover);
-  font-size:.82rem;
-  font-weight:600;
-  letter-spacing:.02em;
-  cursor:pointer;
-  transition:background-color .18s ease, color .18s ease;
-}
-.src-pill:hover{
-  background:var(--vessel);
-  color:var(--ink);
+  margin:8px 4px 6px;
 }
 
-.mini-keys{
-  display:grid;
-  grid-template-columns:repeat(5,minmax(0,1fr));
-  gap:8px;
-}
+.mini-keys{display:grid;gap:6px}
+.key-row{display:flex;justify-content:center;gap:5px}
 .key-btn{
+  flex:0 1 calc((100% - 45px) / 10);
+  min-width:0;
   min-height:44px;
+  padding:0;
   border:0;
-  border-radius:12px;
+  border-radius:10px;
   background:var(--field-deep);
   color:var(--ink);
   font-family:'Ink Vessel',sans-serif;
   font-size:1.05rem;
   cursor:pointer;
+  touch-action:manipulation;
   display:inline-flex;
   align-items:center;
   justify-content:center;
@@ -519,7 +485,8 @@ h1{
 }
 .key-btn:hover{background:var(--vessel)}
 .key-btn:active{background:var(--selected);color:var(--ink-on-accent)}
-.key-btn.key-action{
+.key-btn.key-wide{
+  flex:1 1 0;
   font-family:'Open Sans',system-ui,sans-serif;
   font-size:.84rem;
   font-weight:600;
@@ -530,19 +497,22 @@ h1{
 }
 .key-btn.key-submit:hover{background:var(--selected-hover)}
 
-.solve-card{display:none}
-.board-shell.is-solved .play-controls{display:none}
-.board-shell.is-solved .solve-card{display:block}
+/* (The last line takes the keys' place and their room: the web above it stays where it is.) */
+.play-controls,.solve-card{grid-area:1 / 1;min-width:0}
+.solve-card{visibility:hidden;align-self:center;padding:0 6px}
+.solve-card:focus{outline:none}
+.board-shell.is-solved .play-controls{visibility:hidden}
+.board-shell.is-solved .solve-card{visibility:visible}
 .solve-quote{
-  font-size:1rem;
-  line-height:1.5;
+  font-size:1.2rem;
+  line-height:1.4;
   color:var(--ink);
-  margin-bottom:6px;
+  margin-bottom:8px;
 }
 .solve-meta{
-  font-size:.84rem;
+  font-size:.9rem;
   color:var(--ink-muted);
-  margin-bottom:16px;
+  margin-bottom:18px;
 }
 .solve-actions{
   display:flex;
@@ -557,6 +527,7 @@ h1{
   border:1px solid var(--rule);
   background:var(--field-deep);
   color:var(--ink);
+  font-family:inherit;
   font-weight:500;
   font-size:.88rem;
   cursor:pointer;
@@ -572,6 +543,7 @@ h1{
   color:var(--ink-on-accent);
   font-weight:600;
   font-size:.88rem;
+  white-space:nowrap;
   text-decoration:none;
   display:inline-flex;
   align-items:center;
@@ -579,6 +551,8 @@ h1{
   transition:background-color .18s ease;
 }
 .btn-solve-play:hover{background:var(--selected-hover)}
+/* (Told to a screen reader alone.) */
+.said{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
 /* Gallery Section */
 .gallery-band{
@@ -635,6 +609,7 @@ h2{
   scroll-padding-inline:max(20px,calc((100vw - var(--max)) / 2));
   padding:6px max(20px,calc((100vw - var(--max)) / 2)) 18px;
   scrollbar-width:thin;
+  scroll-behavior:smooth;
 }
 .poster-item{
   flex:0 0 clamp(232px,24vw,296px);
@@ -687,7 +662,6 @@ h2{
   max-width:60ch;
   font-size:1.02rem;
 }
-.mode-copy strong{color:var(--ink);font-weight:500}
 .inline-vessel{
   display:inline-block;
   padding:1px 9px;
@@ -733,7 +707,6 @@ h2{
   max-width:52ch;
   font-size:.98rem;
 }
-.spec-item strong{color:var(--ink);font-weight:500}
 
 /* Final Availability CTA */
 .close-band{
@@ -742,12 +715,6 @@ h2{
   margin:0 auto;
   padding:clamp(64px,8vw,108px) 0;
 }
-.close-grid{
-  display:grid;
-  grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);
-  gap:36px 64px;
-  align-items:center;
-}
 .close-copy h2{margin-bottom:14px}
 .close-copy p{
   color:var(--ink-muted);
@@ -755,37 +722,6 @@ h2{
   margin-bottom:28px;
   font-size:1.04rem;
 }
-.ios-panel{
-  background:var(--sheet);
-  border:1px solid var(--rule);
-  border-radius:22px;
-  padding:28px;
-}
-.ios-panel-head{
-  display:flex;
-  align-items:center;
-  gap:12px;
-  margin-bottom:12px;
-}
-.ios-panel h3{
-  font-size:1.15rem;
-  font-weight:600;
-  letter-spacing:-.015em;
-}
-.ios-panel p{
-  color:var(--ink-muted);
-  font-size:.95rem;
-  margin-bottom:18px;
-}
-.ios-panel a{
-  display:inline-flex;
-  align-items:center;
-  gap:8px;
-  color:var(--selected-hover);
-  font-weight:500;
-  font-size:.95rem;
-}
-.ios-panel a:hover{color:var(--ink)}
 
 /* Footer */
 footer{
@@ -814,13 +750,12 @@ footer{
 
 @media (max-width:920px){
   .hero{
-    grid-template-columns:1fr;
+    grid-template-columns:minmax(0,1fr);
     gap:40px;
   }
   .board-shell{margin:0 auto}
   .mode-row{grid-template-columns:1fr;gap:10px}
   .specs-grid{grid-template-columns:1fr;gap:28px}
-  .close-grid{grid-template-columns:1fr;gap:28px}
 }
 @media (max-width:560px){
   .top{padding:18px 0}
@@ -831,17 +766,28 @@ footer{
   .actions{flex-direction:column;align-items:stretch}
   .btn-primary,.btn-quiet{width:100%}
   .gallery-controls{display:none}
-  .node{height:36px;padding:0 13px;font-size:.92rem}
-  .node-target{min-width:104px;height:40px}
-  .mini-keys{gap:6px}
-  .key-btn{min-height:42px}
+  .node{height:34px;padding:0 12px;font-size:.88rem}
+  .board-dock{padding:12px 8px 12px}
+  .key-row{gap:4px}
+  .key-btn{flex-basis:calc((100% - 36px) / 10)}
+  /* (The words a blank goes with have a line of their own here, or the keys would move from blank to blank.) */
+  .dock-top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 8px}
+  .dock-word{justify-self:start}
+  .dock-with{grid-row:2;grid-column:1 / -1;margin:0 4px}
+}
+@media (max-width:350px){
+  .title-lockup{gap:12px}
+  .wordmark{font-size:1.4rem}
+  .dock-line{min-height:4.35em}
 }
 @media (prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  .node-target .target-fill,.strand-path,.node,.btn-primary,.btn-quiet{transition:none}
-  .node-target.shake{animation:none}
+  html,.poster-rail{scroll-behavior:auto}
+  .node,.node-fill,.node.is-landing .node-fill,.strand-path,.btn-primary,.btn-quiet{transition:none}
+  .node.is-landing .node-fill{clip-path:none}
+  .node.shake{animation:none}
 }
 </style>
+<noscript><style>.board-dock,.gallery-controls{display:none}</style></noscript>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -851,7 +797,7 @@ footer{
     <img src="/brand/stillgrove-horizontal-on-dark.svg" alt="Stillgrove" width="144" height="36">
   </a>
   <nav class="top-nav" aria-label="Wordstrand links">
-    <a href="https://youtu.be/_JJfv40gTHQ" target="_blank" rel="noopener">Trailer</a>
+    <a href="https://youtu.be/ERjhqGNFs_Y" target="_blank" rel="noopener">Film</a>
     <a href="/wordstrand/privacy/">Privacy</a>
     <a href="mailto:support@stillgrove.dev">Support</a>
   </nav>
@@ -862,100 +808,89 @@ footer{
     <div class="hero">
       <div>
         <div class="title-lockup">
-          <img class="app-icon" src="/wordstrand/assets/icon-256.webp" alt="Wordstrand icon" width="56" height="56">
+          <img class="app-icon" src="/wordstrand/assets/icon-256.webp" alt="" width="56" height="56">
           <span class="wordmark">WORDSTRAND</span>
         </div>
         <h1 id="hero-heading">Every word leads to another.</h1>
         <p class="lead">
-          Find the missing word that connects the clues around it. Each answer gives you a clue to the next blank. Play at your own pace, with no ads or timers.
+          Type a word that fits and it goes where it belongs. Each one you find brings out the blanks beside it, until the whole web is full.
         </p>
 
         <div class="actions">
-          <a class="btn-primary" href="https://apps.apple.com/app/id6849203478">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.365 1.43c0 1.14-.465 2.22-1.225 3.015-.82.855-2.145 1.515-3.285 1.425-.135-1.11.405-2.295 1.155-3.045.825-.855 2.235-1.485 3.355-1.395zm4.545 15.69c-.435.99-.645 1.44-1.2 2.31-.78 1.2-1.875 2.7-3.24 2.715-1.215.015-1.53-.795-3.18-.78-1.65.015-1.995.795-3.21.78-1.365-.015-2.4-1.365-3.18-2.565-2.19-3.36-2.415-7.305-1.065-9.39.96-1.485 2.475-2.355 3.9-2.355 1.455 0 2.37.795 3.57.795 1.17 0 1.875-.795 3.555-.795 1.275 0 2.61.69 3.57 1.89-3.135 1.725-2.625 6.21.48 7.395z"/></svg>
-            <span>Download on the App Store</span>
-          </a>
           <a class="btn-primary" href="https://play.google.com/store/apps/details?id=com.stillgrove.wordstrand&amp;referrer=utm_source%3Dstillgrove.dev%26utm_medium%3Dwebsite%26utm_campaign%3Dwordstrand">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.61 1.814L13.793 12 3.61 22.186a1.75 1.75 0 0 1-.61-1.335V3.149c0-.517.224-.995.61-1.335zm11.24 11.24l2.707 2.707-11.21 6.382 8.503-9.089zm3.816-2.172l2.14 1.219c.88.5.88 1.798 0 2.298l-2.14 1.219-2.99-2.99 2.99-2.746zm-3.816-1.936L6.347 1.857l11.21 6.382-2.707 2.707z"/></svg>
             <span>Get it on Google Play</span>
           </a>
-          <a class="btn-quiet" href="https://youtu.be/_JJfv40gTHQ" target="_blank" rel="noopener">
+          <a class="btn-primary" href="https://apps.apple.com/app/id6849203478">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.365 1.43c0 1.14-.465 2.22-1.225 3.015-.82.855-2.145 1.515-3.285 1.425-.135-1.11.405-2.295 1.155-3.045.825-.855 2.235-1.485 3.355-1.395zm4.545 15.69c-.435.99-.645 1.44-1.2 2.31-.78 1.2-1.875 2.7-3.24 2.715-1.215.015-1.53-.795-3.18-.78-1.65.015-1.995.795-3.21.78-1.365-.015-2.4-1.365-3.18-2.565-2.19-3.36-2.415-7.305-1.065-9.39.96-1.485 2.475-2.355 3.9-2.355 1.455 0 2.37.795 3.57.795 1.17 0 1.875-.795 3.555-.795 1.275 0 2.61.69 3.57 1.89-3.135 1.725-2.625 6.21.48 7.395z"/></svg>
+            <span>Download on the App Store</span>
+          </a>
+          <a class="btn-quiet" href="https://youtu.be/ERjhqGNFs_Y" target="_blank" rel="noopener">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.75a1 1 0 0 1 1.52-.85l11.2 7.25a1 1 0 0 1 0 1.7l-11.2 7.25A1 1 0 0 1 7 19.25V4.75z"/></svg>
-            <span>Watch trailer</span>
+            <span>Watch the film</span>
           </a>
         </div>
 
         <div class="platform-note">
-          <span class="ios-pill">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.365 1.43c0 1.14-.465 2.22-1.225 3.015-.82.855-2.145 1.515-3.285 1.425-.135-1.11.405-2.295 1.155-3.045.825-.855 2.235-1.485 3.355-1.395zm4.545 15.69c-.435.99-.645 1.44-1.2 2.31-.78 1.2-1.875 2.7-3.24 2.715-1.215.015-1.53-.795-3.18-.78-1.65.015-1.995.795-3.21.78-1.365-.015-2.4-1.365-3.18-2.565-2.19-3.36-2.415-7.305-1.065-9.39.96-1.485 2.475-2.355 3.9-2.355 1.455 0 2.37.795 3.57.795 1.17 0 1.875-.795 3.555-.795 1.275 0 2.61.69 3.57 1.89-3.135 1.725-2.625 6.21.48 7.395z"/></svg>
-            <span>Out now on iOS &amp; iPadOS</span>
-          </span>
-          <span>Free to start on iPhone, iPad, and Android — no ads, no timers, no account.</span>
+          <p>Seven webs and the last seven Dailies are free. The first Daily is on January 1, 2027. There are no ads or timers, and you don’t need an account.</p>
+          <p>Version 2.0 is out on Android and on its way to iPhone and iPad. <a href="#ios">What the App Store has now</a></p>
         </div>
       </div>
 
-      <!-- Interactive playable sample board -->
-      <div class="board-shell" id="mini-board" aria-label="Interactive Wordstrand sample puzzle">
+      <!-- A piece of the web Breakfast, to play -->
+      <div class="board-shell" id="mini-board" role="group" aria-label="A piece of the web Breakfast, to play here">
         <div class="board-bar">
-          <span class="board-title" id="board-title">Try a four-clue blank</span>
-          <span class="board-count" id="board-count">4 / 5</span>
+          <span class="board-title">A piece of Breakfast</span>
+          <span class="board-count" id="board-count">3 of 8</span>
         </div>
 
         <div class="web-stage">
-          <svg class="web-strands" viewBox="0 0 420 264" preserveAspectRatio="none" aria-hidden="true">
-            <path class="strand-path" data-strand="BEAN" d="M 116 58 Q 186 58 242 118"/>
-            <path class="strand-path" data-strand="COFFEE" d="M 102 152 Q 168 138 242 118"/>
-            <path class="strand-path active" data-strand="FOAM" d="M 326 162 Q 298 136 242 118"/>
-            <path class="strand-path" data-strand="STEAM" d="M 218 220 Q 234 172 242 118"/>
+          <svg class="web-strands" viewBox="0 0 420 330" preserveAspectRatio="none" aria-hidden="true">
+            <path class="strand-path" data-a="BUTTER" data-b="MILK" d="M76 104Q134 69 210 44"/>
+            <path class="strand-path" data-a="MILK" data-b="GLASS" d="M210 44Q287 69 346 104"/>
+            <path class="strand-path" data-a="COFFEE" data-b="MILK" d="M210 158Q210 96 210 44"/>
+            <path class="strand-path" data-a="TOAST" data-b="BUTTER" d="M122 222Q90 158 76 104"/>
+            <path class="strand-path" data-a="TOAST" data-b="COFFEE" d="M122 222Q157 185 210 158"/>
+            <path class="strand-path" data-a="COFFEE" data-b="BREAK" d="M210 158Q265 185 302 222"/>
+            <path class="strand-path" data-a="GLASS" data-b="BREAK" d="M346 104Q333 158 302 222"/>
+            <path class="strand-path" data-a="BUTTER" data-b="JAM" d="M76 104Q54 191 50 288"/>
+            <path class="strand-path" data-a="TOAST" data-b="JAM" d="M122 222Q77 250 50 288"/>
+            <path class="strand-path" data-a="TOAST" data-b="EGG" d="M122 222Q158 250 212 288"/>
+            <path class="strand-path" data-a="EGG" data-b="BREAK" d="M212 288Q266 250 302 222"/>
           </svg>
-
-          <button class="node" type="button" data-source="BEAN" aria-pressed="false" style="left:27.6%;top:22%">BEAN</button>
-          <button class="node" type="button" data-source="COFFEE" aria-pressed="false" style="left:24.3%;top:57.6%">COFFEE</button>
-          <button class="node" type="button" data-source="FOAM" aria-pressed="true" style="left:77.6%;top:61.4%">FOAM</button>
-          <button class="node" type="button" data-source="STEAM" aria-pressed="false" style="left:51.9%;top:83.3%">STEAM</button>
-
-          <div class="node node-target" id="target-node" style="left:57.6%;top:44.7%" aria-live="polite" aria-label="Four letter blank">
-            <span class="target-fill" aria-hidden="true"></span>
-            <span class="target-letters" id="target-letters">
-              <span class="slot-char is-empty">-</span>
-              <span class="slot-char is-empty">-</span>
-              <span class="slot-char is-empty">-</span>
-              <span class="slot-char is-empty">-</span>
-            </span>
-          </div>
+          <button class="node" type="button" data-word="MILK" style="left:50.0%;top:13.3%"><span class="node-fill" aria-hidden="true"></span><span class="node-text"><i></i><i></i><i></i><i></i></span></button>
+          <button class="node is-found" type="button" data-word="BUTTER" style="left:18.1%;top:31.5%"><span class="node-text">BUTTER</span></button>
+          <button class="node is-found" type="button" data-word="GLASS" style="left:82.4%;top:31.5%"><span class="node-text">GLASS</span></button>
+          <button class="node is-found" type="button" data-word="COFFEE" style="left:50.0%;top:47.9%"><span class="node-text">COFFEE</span></button>
+          <button class="node" type="button" data-word="TOAST" style="left:29.0%;top:67.3%"><span class="node-fill" aria-hidden="true"></span><span class="node-text"><i></i><i></i><i></i><i></i><i></i></span></button>
+          <button class="node" type="button" data-word="BREAK" style="left:71.9%;top:67.3%"><span class="node-fill" aria-hidden="true"></span><span class="node-text"><i></i><i></i><i></i><i></i><i></i></span></button>
+          <button class="node" type="button" data-word="JAM" style="left:11.9%;top:87.3%"><span class="node-fill" aria-hidden="true"></span><span class="node-text"><i></i><i></i><i></i></span></button>
+          <button class="node" type="button" data-word="EGG" style="left:50.5%;top:87.3%"><span class="node-fill" aria-hidden="true"></span><span class="node-text"><i></i><i></i><i></i></span></button>
         </div>
 
         <div class="board-dock">
+          <p class="said" id="said" role="status"></p>
           <div class="play-controls">
-            <p class="clue-text" id="clue-text" aria-live="polite">Whisk ___ (4) into a fluffy <span class="clue-word">FOAM</span>.</p>
-            <p class="clue-feedback" id="clue-feedback" aria-live="polite"></p>
-            <div class="source-row">
-              <span class="source-hint">Tap any solved word above to switch clues</span>
-              <button class="src-pill" type="button" id="hint-btn">+ Letter</button>
+            <div class="dock-top">
+              <span class="dock-word" id="dock-word" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+              <span class="dock-with" id="dock-with">goes with BUTTER, GLASS, COFFEE</span>
+              <button class="src-pill" type="button" id="hint-btn">+ Clue</button>
             </div>
+            <p class="dock-line" id="dock-line" aria-live="polite">Type any word you think belongs here.</p>
             <div class="mini-keys" role="group" aria-label="Letter keys">
-              <button class="key-btn" type="button" data-key="M">M</button>
-              <button class="key-btn" type="button" data-key="I">I</button>
-              <button class="key-btn" type="button" data-key="L">L</button>
-              <button class="key-btn" type="button" data-key="K">K</button>
-              <button class="key-btn key-action" type="button" data-key="BACK" aria-label="Backspace">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 5H9l-7 7 7 7h12a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1z"/><path d="M17 9l-6 6M11 9l6 6"/></svg>
-              </button>
-              <button class="key-btn" type="button" data-key="S">S</button>
-              <button class="key-btn" type="button" data-key="O">O</button>
-              <button class="key-btn" type="button" data-key="A">A</button>
-              <button class="key-btn" type="button" data-key="T">T</button>
-              <button class="key-btn key-action key-submit" type="button" data-key="ENTER">Go</button>
+              <div class="key-row"><button class="key-btn" type="button" data-key="Q">Q</button><button class="key-btn" type="button" data-key="W">W</button><button class="key-btn" type="button" data-key="E">E</button><button class="key-btn" type="button" data-key="R">R</button><button class="key-btn" type="button" data-key="T">T</button><button class="key-btn" type="button" data-key="Y">Y</button><button class="key-btn" type="button" data-key="U">U</button><button class="key-btn" type="button" data-key="I">I</button><button class="key-btn" type="button" data-key="O">O</button><button class="key-btn" type="button" data-key="P">P</button></div>
+              <div class="key-row"><button class="key-btn" type="button" data-key="A">A</button><button class="key-btn" type="button" data-key="S">S</button><button class="key-btn" type="button" data-key="D">D</button><button class="key-btn" type="button" data-key="F">F</button><button class="key-btn" type="button" data-key="G">G</button><button class="key-btn" type="button" data-key="H">H</button><button class="key-btn" type="button" data-key="J">J</button><button class="key-btn" type="button" data-key="K">K</button><button class="key-btn" type="button" data-key="L">L</button></div>
+              <div class="key-row"><button class="key-btn key-wide" type="button" data-key="BACK" aria-label="Erase"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 5H9l-7 7 7 7h12a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1z"/><path d="M17 9l-6 6M11 9l6 6"/></svg></button><button class="key-btn" type="button" data-key="Z">Z</button><button class="key-btn" type="button" data-key="X">X</button><button class="key-btn" type="button" data-key="C">C</button><button class="key-btn" type="button" data-key="V">V</button><button class="key-btn" type="button" data-key="B">B</button><button class="key-btn" type="button" data-key="N">N</button><button class="key-btn" type="button" data-key="M">M</button><button class="key-btn key-wide key-submit" type="button" data-key="ENTER" id="enter-key">Next</button></div>
             </div>
           </div>
 
-          <div class="solve-card" id="solve-card">
-            <p class="solve-quote">“Four clues, one word—and every right answer opens the next.”</p>
-            <p class="solve-meta">Try the first 15 levels and this week’s Daily puzzles free.</p>
+          <div class="solve-card" id="solve-card" tabindex="-1">
+            <p class="solve-quote">The bus is gone. The toast is still warm.</p>
+            <p class="solve-meta">That was a piece of Breakfast, one of the seven free webs in version 2.0. The traffic is in the rest of it.</p>
             <div class="solve-actions">
-              <button class="btn-replay" type="button" id="replay-btn">Replay</button>
-              <a class="btn-solve-play" href="https://apps.apple.com/app/id6849203478">App Store</a>
+              <button class="btn-replay" type="button" id="replay-btn">Again</button>
               <a class="btn-solve-play" href="https://play.google.com/store/apps/details?id=com.stillgrove.wordstrand&amp;referrer=utm_source%3Dstillgrove.dev%26utm_medium%3Dwebsite%26utm_campaign%3Dwordstrand">Google Play</a>
+              <a class="btn-solve-play" href="https://apps.apple.com/app/id6849203478">App Store</a>
             </div>
           </div>
         </div>
@@ -967,12 +902,11 @@ footer{
     </svg>
   </section>
 
-  <!-- Native Screenshot Poster Strip -->
   <section class="gallery-band" aria-labelledby="gallery-heading">
     <div class="section-head">
       <div>
-        <h2 id="gallery-heading">Built as one living board.</h2>
-        <p class="section-sub">Read clues, type right on the web, and follow each solved word across the screen. Light paper and deep dark inks included.</p>
+        <h2 id="gallery-heading">What it looks like</h2>
+        <p class="section-sub">These are the pictures from the store.</p>
       </div>
       <div class="gallery-controls">
         <button class="round-btn" type="button" id="rail-prev" aria-label="Scroll screenshots left">
@@ -984,68 +918,66 @@ footer{
       </div>
     </div>
 
-    <div class="poster-rail" id="poster-rail" tabindex="0" aria-label="Wordstrand screenshots">
+    <div class="poster-rail" id="poster-rail" role="group" tabindex="0" aria-label="Pictures of Wordstrand">
       <figure class="poster-item">
-        <img src="/wordstrand/assets/01-clues.webp" alt="A four-letter blank connected to SAW, NAIL, PLANK, and WALL above the clue dock. Headline: Four clues. One WORD." width="640" height="1138" loading="eager">
+        <img src="/wordstrand/assets/01-riddle.webp" alt="What goes with all three? CHOCOLATE, BIRTHDAY and CANDLE are joined to one lit blank of four letters. The first letter is typed: C." width="720" height="1280" loading="eager">
       </figure>
       <figure class="poster-item">
-        <img src="/wordstrand/assets/02-calm.webp" alt="Light theme board with blue ink words BED and NIGHT and clue Up the blank to BED. Headline: No ads. No timers. No RUSH." width="640" height="1138" loading="lazy">
+        <img src="/wordstrand/assets/02-next.webp" alt="Cake, of course. What’s next? CAKE has just landed below CHOCOLATE, BIRTHDAY and CANDLE. Two new blanks go with it, one of five letters and one of eight." width="720" height="1280" loading="eager">
       </figure>
       <figure class="poster-item">
-        <img src="/wordstrand/assets/03-story.webp" alt="Finished Nightwatch level revealing its title Better Safe Than Sorry and closing lines. Headline: Every level ends with a STORY." width="640" height="1138" loading="lazy">
+        <img src="/wordstrand/assets/03-lava.webp" alt="The floor is lava. A finished web glows orange over rising lava. Its last line lies in it: Mom walked right through the lava. She wanted her coffee." width="720" height="1280" loading="eager">
       </figure>
       <figure class="poster-item">
-        <img src="/wordstrand/assets/04-scale.webp" alt="Completed 100-word Crossroads board Game Set Match above its closing card. Headline: Levels grow up to 100 WORDS." width="640" height="1138" loading="lazy">
+        <img src="/wordstrand/assets/04-clue.webp" alt="Clues are free. Here’s one. WINDOW, VASE and WITCH are joined to a lit blank of three letters. The clue below them: It looked right at you and pushed." width="720" height="1280" loading="eager">
       </figure>
       <figure class="poster-item">
-        <img src="/wordstrand/assets/05-jokes.webp" alt="Pun Parade riddle asking When is a door not a door? When it is a blank. Headline: Riddles, puns and dad JOKES." width="640" height="1138" loading="lazy">
+        <img src="/wordstrand/assets/05-day-night.webp" alt="Day, night, any color. One web from day into night: SUN on cream, STAR and a blank of five letters on rose, DARK and MOON on violet, NIGHT on dark blue." width="720" height="1280" loading="lazy">
       </figure>
       <figure class="poster-item">
-        <img src="/wordstrand/assets/06-pure.webp" alt="Pure Links board showing FISH, DOG, CAT, and MEOW with compound clue FISH plus blank. Headline: Just word pairs in Pure LINKS." width="640" height="1138" loading="lazy">
+        <img src="/wordstrand/assets/06-inks.webp" alt="Eight inks. Try them all. Eight cards, one for each ink: Ink, Spill, Watercolor, Coffee, Brush, Streams, Cartoon and Blot." width="720" height="1280" loading="lazy">
       </figure>
       <figure class="poster-item">
-        <img src="/wordstrand/assets/07-worlds.webp" alt="Worlds map connecting linked worlds in distinct ink colors above a level drawer. Headline: 32 worlds. 160 LEVELS." width="640" height="1138" loading="lazy">
+        <img src="/wordstrand/assets/07-webs.webp" alt="107 puzzles. No ads, no timer, no tokens. All 107 puzzles side by side, each a small finished web on a card in its own color, in the order of the rainbow." width="720" height="1280" loading="lazy">
       </figure>
       <figure class="poster-item">
-        <img src="/wordstrand/assets/08-daily.webp" alt="Daily screen showing today's puzzle ready above this week's calendar row. Headline: A fresh level every DAY." width="640" height="1138" loading="lazy">
+        <img src="/wordstrand/assets/08-daily.webp" alt="A fresh puzzle every day. One day’s web asks: If cereal is soup, what else is soup? Under it are four other days, done, each in its own color." width="720" height="1280" loading="lazy">
       </figure>
     </div>
   </section>
 
-  <!-- Modes & Catalog -->
   <section class="content-band" aria-labelledby="modes-heading">
-    <h2 id="modes-heading">Two ways to play, plus a fresh Daily.</h2>
-    <p class="section-sub">Every board is hand-authored with multiple paths into hard words, so one tricky blank never stops the whole web.</p>
+    <h2 id="modes-heading">107 webs, and a new one every day</h2>
+    <p class="section-sub">You can start with any word you know. If one blank won’t come, there’s usually another way in.</p>
 
     <div class="modes-list">
       <article class="mode-row">
         <div>
-          <h3 class="mode-name">Story worlds</h3>
-          <span class="mode-count">18 worlds &middot; 90 levels</span>
+          <h3 class="mode-name">The webs</h3>
+          <span class="mode-count">7 of the 107 are free</span>
         </div>
-        <p class="mode-copy">
-          Follow fill-in-the-blank sentences, compound words like <span class="inline-vessel">FISH</span> + <span class="inline-vessel">BOWL</span>, riddles, and puns. Each level keeps its true name hidden until you finish, then reveals its title and a short closing observation.
-        </p>
+        <p class="mode-copy">Each web is about one thing, like breakfast, or a dragon with a cold. Most have thirty-some words, and many tell a small story. In one a centipede buys shoes. The largest is a whole house with 159 words in it, so give that one a week.</p>
       </article>
-
       <article class="mode-row">
         <div>
-          <h3 class="mode-name">Pure Links</h3>
-          <span class="mode-count">14 worlds &middot; 70 levels</span>
+          <h3 class="mode-name">Bridges, riddles and puns</h3>
+          <span class="mode-count">38 of the 107</span>
         </div>
-        <p class="mode-copy">
-          Solve directly from word pairs and compound words alone—no sentence clues. Boards start small and open up into sweeping <strong>100-word</strong> webs where two distant branches meet back together.
-        </p>
+        <p class="mode-copy">On a bridge you get <span class="inline-vessel">VAMPIRE</span> and <span class="inline-vessel">PIZZA</span> and look for a word chain between them. A riddle might ask what goes with both a waiter and a dishwasher. Some webs are all puns, and some are all compound words, so <span class="inline-vessel">FOOT</span> is joined to <span class="inline-vessel">PRINT</span>.</p>
       </article>
-
       <article class="mode-row">
         <div>
-          <h3 class="mode-name">Daily levels</h3>
-          <span class="mode-count">One a day &middot; Larger on Sundays</span>
+          <h3 class="mode-name">The Daily</h3>
+          <span class="mode-count">One a day from January 1, 2027 &middot; Larger on Sundays</span>
         </div>
-        <p class="mode-copy">
-          Play today’s puzzle or catch up on any day since Monday for free. See your progress in the Home Screen widget and share a <strong>spoiler-free result card</strong> with friends.
-        </p>
+        <p class="mode-copy">A smaller web that starts from a question, like “Should a giraffe take the elevator or the stairs?” Sunday’s has a word in it from each of the six days before. The widget puts the question on your Home Screen. If you share how it went, the picture leaves the answers blank.</p>
+      </article>
+      <article class="mode-row">
+        <div>
+          <h3 class="mode-name">Eight inks, any color</h3>
+          <span class="mode-count">Try them all &middot; Keep them with Wordstrand Complete</span>
+        </div>
+        <p class="mode-copy">Ink fills every word you find and runs along the strands. Spill is a cup somebody knocked over. Watercolor soaks into the paper, and Coffee leaves stains until it dries. Every web has its own color, or you pick one for all of them. The game comes light or dark.</p>
       </article>
     </div>
   </section>
@@ -1056,65 +988,58 @@ footer{
       <div class="specs-grid">
         <div class="spec-item">
           <h3>Is Wordstrand free to play?</h3>
-          <p>Yes. You can play all 15 levels in Window Garden, Up the Oak, and Whiskers for free, along with the current week’s Daily puzzles.</p>
+          <p>Yes. Seven webs are free from start to finish, and so are the last seven Dailies. There are no ads.</p>
         </div>
         <div class="spec-item">
           <h3>What does Wordstrand Complete unlock?</h3>
-          <p>Wordstrand Complete is a one-time purchase. It unlocks all 32 worlds (160 levels), future worlds, the full Daily archive, extra ink styles, and custom color mixing. There’s no subscription.</p>
+          <p>It opens the other 100 webs, all past Dailies, every ink, any color and every web that comes later. You pay once and there’s no subscription. If you buy it on Android, it isn’t open on an iPhone or iPad, and the other way around.</p>
         </div>
         <div class="spec-item">
-          <h3>Are there ads, timers, or paid hints?</h3>
-          <p>No. Take as long as you like. If your guess starts with the right letters, they stay in place. You can ask for another clue or a letter as often as you like, for free.</p>
+          <h3>What if I get stuck?</h3>
+          <p>Tap “+ Clue”, and then “+ Letter” for a letter at a time. Both are free and never run out. If a word is close, the game shows you which blank to try. It also tells you when a good word just isn’t in this web.</p>
         </div>
         <div class="spec-item">
           <h3>Can I play offline?</h3>
-          <p>Yes. Play the worlds and Daily puzzles already on your device offline. Connect to get new Daily puzzles or to buy, restore, and download Complete. You don’t need a Wordstrand account.</p>
+          <p>Yes. Every web is in the game. You need the internet to buy or restore Complete, and now and then for new Dailies.</p>
         </div>
         <div class="spec-item">
-          <h3>What if I miss a Daily puzzle?</h3>
-          <p>You can go back to any earlier day in the current Monday–Sunday week for free. Wordstrand Complete lets you go further back in the archive.</p>
+          <h3>I had version 1.1. Where are my levels?</h3>
+          <p>Version 2.0 has all new puzzles. The old levels couldn’t come along, and neither could what you had finished in them. I’m sorry if you were halfway through one. If you bought Wordstrand Complete, it opens all 107 webs. If it looks locked, go online and tap Restore in Settings, under Help.</p>
+        </div>
+        <div class="spec-item" id="ios">
+          <h3>Is it the same on iPhone and iPad?</h3>
+          <p>Not yet. For now the App Store has version 1.1, with levels instead of webs. There are 160 levels. The first 15 are free, and so are this week’s Dailies. Complete opens the other levels and the past Dailies there. Version 2.0 will be a free update, and if you already have Complete, it will open the new webs too.</p>
         </div>
         <div class="spec-item">
-          <h3>Which devices can I play on?</h3>
-          <p>You can play on iPhone, iPad, and Android phones and tablets, including Apple Pencil and hardware keyboard support on iPad. You can enlarge the text to 125%, choose an easy-reading font, and turn on high contrast or reduced motion.</p>
+          <h3>Which phones and tablets does it run on?</h3>
+          <p>Android phones and tablets, and iPhones and iPads with iOS 15 or later. On iPad you can also use Split View, a keyboard or an Apple Pencil.</p>
+        </div>
+        <div class="spec-item">
+          <h3>Is the text large enough?</h3>
+          <p>If it isn’t, you can have it at 125%, or in a clearer font. You can also turn on higher contrast or reduced motion. All of that is free.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Closing Availability Band -->
   <section class="close-band" aria-labelledby="download-heading">
-    <div class="close-grid">
-      <div class="close-copy">
-        <div class="title-lockup">
-          <img class="app-icon" src="/wordstrand/assets/icon-256.webp" alt="Wordstrand app icon" width="56" height="56" aria-hidden="true">
-          <span class="wordmark">WORDSTRAND</span>
-        </div>
-        <h2 id="download-heading">Start with three free worlds.</h2>
-        <p>Get Wordstrand on iPhone, iPad, or Android and try today’s puzzle.</p>
-        <div class="actions">
-          <a class="btn-primary" href="https://apps.apple.com/app/id6849203478">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.365 1.43c0 1.14-.465 2.22-1.225 3.015-.82.855-2.145 1.515-3.285 1.425-.135-1.11.405-2.295 1.155-3.045.825-.855 2.235-1.485 3.355-1.395zm4.545 15.69c-.435.99-.645 1.44-1.2 2.31-.78 1.2-1.875 2.7-3.24 2.715-1.215.015-1.53-.795-3.18-.78-1.65.015-1.995.795-3.21.78-1.365-.015-2.4-1.365-3.18-2.565-2.19-3.36-2.415-7.305-1.065-9.39.96-1.485 2.475-2.355 3.9-2.355 1.455 0 2.37.795 3.57.795 1.17 0 1.875-.795 3.555-.795 1.275 0 2.61.69 3.57 1.89-3.135 1.725-2.625 6.21.48 7.395z"/></svg>
-            <span>Download on the App Store</span>
-          </a>
+    <div class="close-copy">
+      <div class="title-lockup">
+        <img class="app-icon" src="/wordstrand/assets/icon-256.webp" alt="" width="56" height="56">
+        <span class="wordmark">WORDSTRAND</span>
+      </div>
+      <h2 id="download-heading">Start for free</h2>
+      <p>If you do the crossword for the clues, I think you’ll like this.</p>
+      <div class="actions">
           <a class="btn-primary" href="https://play.google.com/store/apps/details?id=com.stillgrove.wordstrand&amp;referrer=utm_source%3Dstillgrove.dev%26utm_medium%3Dwebsite%26utm_campaign%3Dwordstrand">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.61 1.814L13.793 12 3.61 22.186a1.75 1.75 0 0 1-.61-1.335V3.149c0-.517.224-.995.61-1.335zm11.24 11.24l2.707 2.707-11.21 6.382 8.503-9.089zm3.816-2.172l2.14 1.219c.88.5.88 1.798 0 2.298l-2.14 1.219-2.99-2.99 2.99-2.746zm-3.816-1.936L6.347 1.857l11.21 6.382-2.707 2.707z"/></svg>
             <span>Get it on Google Play</span>
           </a>
-        </div>
+          <a class="btn-primary" href="https://apps.apple.com/app/id6849203478">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.365 1.43c0 1.14-.465 2.22-1.225 3.015-.82.855-2.145 1.515-3.285 1.425-.135-1.11.405-2.295 1.155-3.045.825-.855 2.235-1.485 3.355-1.395zm4.545 15.69c-.435.99-.645 1.44-1.2 2.31-.78 1.2-1.875 2.7-3.24 2.715-1.215.015-1.53-.795-3.18-.78-1.65.015-1.995.795-3.21.78-1.365-.015-2.4-1.365-3.18-2.565-2.19-3.36-2.415-7.305-1.065-9.39.96-1.485 2.475-2.355 3.9-2.355 1.455 0 2.37.795 3.57.795 1.17 0 1.875-.795 3.555-.795 1.275 0 2.61.69 3.57 1.89-3.135 1.725-2.625 6.21.48 7.395z"/></svg>
+            <span>Download on the App Store</span>
+          </a>
       </div>
-
-      <aside class="ios-panel" aria-labelledby="ios-heading">
-        <div class="ios-panel-head">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.365 1.43c0 1.14-.465 2.22-1.225 3.015-.82.855-2.145 1.515-3.285 1.425-.135-1.11.405-2.295 1.155-3.045.825-.855 2.235-1.485 3.355-1.395zm4.545 15.69c-.435.99-.645 1.44-1.2 2.31-.78 1.2-1.875 2.7-3.24 2.715-1.215.015-1.53-.795-3.18-.78-1.65.015-1.995.795-3.21.78-1.365-.015-2.4-1.365-3.18-2.565-2.19-3.36-2.415-7.305-1.065-9.39.96-1.485 2.475-2.355 3.9-2.355 1.455 0 2.37.795 3.57.795 1.17 0 1.875-.795 3.555-.795 1.275 0 2.61.69 3.57 1.89-3.135 1.725-2.625 6.21.48 7.395z"/></svg>
-          <h3 id="ios-heading">Built for iPhone &amp; iPad</h3>
-        </div>
-        <p>Includes Home Screen and Lock Screen Daily widgets, 120 Hz ProMotion ink, Split View, and Apple Pencil Scribble, hover, and shortcuts on iPad.</p>
-        <a href="https://apps.apple.com/app/id6849203478">
-          <span>Open on the App Store</span>
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
-        </a>
-      </aside>
     </div>
   </section>
 </main>
@@ -1125,9 +1050,9 @@ footer{
       <img src="/brand/stillgrove-horizontal-on-dark.svg" alt="Stillgrove" width="128" height="32">
     </a>
     <div class="foot-links">
-      <a href="https://apps.apple.com/app/id6849203478">App Store</a>
       <a href="https://play.google.com/store/apps/details?id=com.stillgrove.wordstrand&amp;referrer=utm_source%3Dstillgrove.dev%26utm_medium%3Dwebsite%26utm_campaign%3Dwordstrand">Google Play</a>
-      <a href="#faq">FAQ</a>
+      <a href="https://apps.apple.com/app/id6849203478">App Store</a>
+      <a href="#faq">Questions</a>
       <a href="/wordstrand/privacy/">Privacy and data deletion</a>
       <a href="mailto:support@stillgrove.dev">support@stillgrove.dev</a>
       <span>&copy; 2026 Stillgrove</span>
@@ -1137,183 +1062,249 @@ footer{
 
 <script>
 (function(){
-  var ANSWER = 'MILK';
-  var CLUES = {
-    FOAM: 'Whisk ___ (4) into a fluffy <span class="clue-word">FOAM</span>.',
-    STEAM: 'Baristas <span class="clue-word">STEAM</span> ___ (4) for a latte.',
-    COFFEE: 'Pour cold ___ (4) into hot <span class="clue-word">COFFEE</span>.',
-    BEAN: 'Roasted <span class="clue-word">BEAN</span>, steamed ___ (4).'
+  // The words to find, each with its clue and the words the game would call close to it. All but TOAST's (which the web gives you) are the game's own.
+  var WORDS = {
+    MILK: ['The date says it’s fine. Your nose isn’t so sure.', 'CREAM CEREAL TEA SUGAR YOGURT COW DAIRY WHITE'],
+    TOAST: ['It jumps up when it’s ready. Nobody else in the house does.', 'BREAD BAGEL MUFFIN WAFFLE PANCAKE TOASTER CRUMBS SLICE'],
+    BREAK: ['Plates do it. So does the day, only quieter.', 'CRACK SHATTER SNAP SMASH SPILL DROP PAUSE REST'],
+    JAM: ['Last July’s strawberries, with the lid on.', 'JELLY HONEY MARMALADE STRAWBERRY FRUIT SYRUP JAR PRESERVES'],
+    EGG: ['Open the carton before you pay. One is always cracked.', 'OMELET SCRAMBLED FRIED BOILED YOLK CHICKEN HEN SHELL']
   };
+  var START = ['BUTTER', 'COFFEE', 'GLASS'];
+  var LATER = ' TRAFFIC BACON BUS STOP LATE RUN HOME FAST ';
+  var GOOD = ' CHEESE PEANUT SPREAD MARGARINE AVOCADO KNIFE JUICE CUP LATTE ESPRESSO CAPPUCCINO MOCHA MUG WATER PLATE BOWL BOTTLE WINDOW SPOON BEAN TABLE SHOP CAKE COOKIE SAUSAGE HAM ORANGE OATMEAL PORRIDGE GRANOLA BANANA BERRY CROISSANT DONUT BISCUIT POTATO MAPLE SALT PEPPER KETCHUP FORK NAPKIN PAN STOVE FRIDGE KITCHEN CARTON DRINK FOAM FOOD EAT MEAL BRUNCH MORNING ALARM CLOCK SHOWER NEWSPAPER HUNGRY CAR TRAIN SCHOOL WORK ';
 
   var board = document.getElementById('mini-board');
-  var titleEl = document.getElementById('board-title');
-  var countEl = document.getElementById('board-count');
-  var targetEl = document.getElementById('target-node');
-  var lettersEl = document.getElementById('target-letters');
-  var clueEl = document.getElementById('clue-text');
-  var feedbackEl = document.getElementById('clue-feedback');
-  var hintBtn = document.getElementById('hint-btn');
-  var replayBtn = document.getElementById('replay-btn');
-  var sourceBtns = board.querySelectorAll('[data-source]');
-  var strands = board.querySelectorAll('[data-strand]');
-  var keyBtns = board.querySelectorAll('[data-key]');
+  var count = document.getElementById('board-count');
+  var dockWord = document.getElementById('dock-word');
+  var dockWith = document.getElementById('dock-with');
+  var line = document.getElementById('dock-line');
+  var hint = document.getElementById('hint-btn');
+  var enter = document.getElementById('enter-key');
+  var card = document.getElementById('solve-card');
+  var said = document.getElementById('said');
+  var nodes = {}, strands = Array.prototype.slice.call(board.querySelectorAll('.strand-path'));
+  board.querySelectorAll('[data-word]').forEach(function(one){ nodes[one.dataset.word] = one; });
 
-  var activeSource = 'FOAM';
-  var locked = 0;
-  var draft = '';
-  var solved = false;
+  var found, given, asked, picked, draft, busy = 0;
 
-  function renderLetters(){
-    var full = ANSWER.slice(0, locked) + draft;
-    var html = '';
-    for (var i = 0; i < ANSWER.length; i++){
-      var ch = full[i] || '-';
-      var cls = 'slot-char';
-      if (i < locked && !solved) cls += ' is-locked';
-      else if (!full[i]) cls += ' is-empty';
-      html += '<span class="' + cls + '">' + ch + '</span>';
+  function has(list, word){ return (' ' + list + ' ').indexOf(' ' + word + ' ') >= 0; }
+  function beside(word){
+    var out = [];
+    strands.forEach(function(one){
+      if (one.dataset.a === word) out.push(one.dataset.b);
+      else if (one.dataset.b === word) out.push(one.dataset.a);
+    });
+    return out;
+  }
+  function open(word){ return !found[word] && beside(word).some(function(one){ return found[one]; }); }
+  function blanks(){ return Object.keys(WORDS).filter(open); }
+
+  // What stands on the picked blank: the letters given, and after them the ones typed (or the typed ones alone, once they begin the same).
+  function typed(){
+    var first = given[picked] || '';
+    if (!draft) return first;
+    return draft.indexOf(first) === 0 || first.indexOf(draft) === 0 ? (draft.length > first.length ? draft : first) : first + draft;
+  }
+
+  function fill(where, letters, length){
+    where.textContent = letters;
+    for (var i = letters.length; i < length; i++) where.appendChild(document.createElement('i'));
+  }
+
+  function show(){
+    var done = Object.keys(found).length;
+    count.textContent = done + ' of 8';
+    Object.keys(nodes).forEach(function(word){
+      var one = nodes[word], text = one.querySelector('.node-text'), on = word === picked;
+      var seen = found[word] || open(word);
+      one.classList.toggle('is-found', !!found[word]);
+      one.classList.toggle('is-hidden', !seen);
+      if (found[word]){
+        text.textContent = word;
+        one.removeAttribute('aria-pressed');
+        one.setAttribute('aria-label', word + ', found');
+        one.tabIndex = -1;
+      } else {
+        var letters = on ? typed() : (given[word] || '');
+        fill(text, letters, word.length);
+        one.setAttribute('aria-pressed', on ? 'true' : 'false');
+        one.setAttribute('aria-label', 'Blank of ' + word.length + ' letters' + (letters ? ', ' + letters.split('').join(' ') : '') + ', goes with ' + beside(word).filter(function(other){ return found[other]; }).join(', '));
+        one.tabIndex = 0;
+      }
+    });
+    // (A long guess on a blank near the edge moves in, so that all of it can be read.)
+    Object.keys(nodes).forEach(function(word){
+      var one = nodes[word];
+      one.style.marginLeft = '';
+      var half = one.offsetWidth / 2 + 4, at = one.offsetLeft;
+      if (word === picked) one.style.marginLeft = Math.max(half - at, Math.min(0, one.parentNode.clientWidth - half - at)) + 'px';
+    });
+    strands.forEach(function(one){
+      var a = one.dataset.a, b = one.dataset.b;
+      one.classList.toggle('is-hidden', !(found[a] || open(a)) || !(found[b] || open(b)));
+      one.classList.toggle('is-found', !!(found[a] && found[b]));
+      one.classList.toggle('active', a === picked || b === picked);
+    });
+    if (picked){
+      var now = typed();
+      fill(dockWord, now, picked.length);
+      dockWith.textContent = 'goes with ' + beside(picked).filter(function(one){ return found[one]; }).join(', ');
+      hint.textContent = asked[picked] ? '+ Letter' : '+ Clue';
     }
-    lettersEl.innerHTML = html;
-    targetEl.setAttribute('aria-label', solved ? 'Solved: MILK' : ('Blank: ' + (full || 'empty') + ', 4 letters'));
+    enter.textContent = draft ? 'Enter' : 'Next';
   }
 
-  function setSource(src){
-    if (!CLUES[src]) return;
-    activeSource = src;
-    clueEl.innerHTML = CLUES[src];
-    sourceBtns.forEach(function(btn){
-      btn.setAttribute('aria-pressed', btn.dataset.source === src ? 'true' : 'false');
-    });
-    strands.forEach(function(path){
-      path.classList.toggle('active', path.dataset.strand === src);
-    });
-  }
+  function say(text){ line.textContent = text; }
 
-  function solve(){
-    solved = true;
-    locked = ANSWER.length;
+  function pick(word, text){
+    picked = word;
     draft = '';
-    feedbackEl.textContent = '';
-    board.classList.add('is-solved');
-    titleEl.textContent = 'Morning Pour';
-    countEl.textContent = '5 / 5';
-    renderLetters();
+    say(text || (asked[word] ? WORDS[word][0] : 'Type any word you think belongs here.'));
+    show();
   }
 
-  function pulseRefuse(){
-    targetEl.classList.remove('shake');
-    void targetEl.offsetWidth;
-    targetEl.classList.add('shake');
+  function next(){
+    var all = blanks();
+    pick(all[(all.indexOf(picked) + 1) % all.length]);
   }
 
-  function submit(){
-    if (solved) return;
-    var guess = ANSWER.slice(0, locked) + draft;
-    if (guess === ANSWER){
-      solve();
+  function land(word){
+    var elsewhere = word !== picked, one = nodes[word];
+    found[word] = true;
+    draft = '';
+    one.classList.remove('is-landing');
+    void one.offsetWidth;
+    one.classList.add('is-landing');
+    var left = blanks();
+    if (!left.length){
+      picked = '';
+      show();
+      board.classList.add('is-solved');
+      said.textContent = 'All 8 words found.';
+      if (board.contains(document.activeElement)) card.focus({ preventScroll: true });
       return;
     }
-    if (guess.length === 0){
-      feedbackEl.textContent = 'Tap letters or type on your keyboard.';
-      return;
-    }
-    var match = 0;
-    while (match < guess.length && guess[match] === ANSWER[match]) match++;
-    if (match > locked){
-      locked = match;
-      draft = '';
-      feedbackEl.textContent = match === 1
-        ? 'First letter stays locked in—keep going.'
-        : 'First ' + match + ' letters stay locked in—keep going.';
-      renderLetters();
-    } else {
-      draft = '';
-      feedbackEl.textContent = 'Not quite—try another connected clue or + Letter.';
-      renderLetters();
-      pulseRefuse();
-    }
+    if (!elsewhere) picked = left[0];
+    say(elsewhere ? word + ' goes there. ' + (asked[picked] ? WORDS[picked][0] : 'And this one?') : 'Yes, ' + word + '. What else goes here?');
+    show();
   }
 
-  function pushLetter(ch){
-    if (solved) return;
-    feedbackEl.textContent = '';
-    if (locked + draft.length >= ANSWER.length) return;
-    draft += ch;
-    renderLetters();
-    if (ANSWER.slice(0, locked) + draft === ANSWER){
-      setTimeout(solve, 140);
-    }
+  function refuse(){
+    var one = nodes[picked];
+    one.classList.remove('shake');
+    void one.offsetWidth;
+    one.classList.add('shake');
   }
 
-  function backspace(){
-    if (solved || draft.length === 0) return;
-    draft = draft.slice(0, -1);
-    feedbackEl.textContent = '';
-    renderLetters();
-  }
+  function close(word, to){ return to.filter(function(one){ return has(WORDS[one][1], word); })[0]; }
 
-  sourceBtns.forEach(function(btn){
-    btn.addEventListener('click', function(){ setSource(btn.dataset.source); });
-  });
-
-  keyBtns.forEach(function(btn){
-    btn.addEventListener('click', function(){
-      var k = btn.dataset.key;
-      if (k === 'BACK') backspace();
-      else if (k === 'ENTER') submit();
-      else pushLetter(k);
-    });
-  });
-
-  hintBtn.addEventListener('click', function(){
-    if (solved) return;
-    locked = Math.min(ANSWER.length, locked + 1);
+  function guess(){
+    if (!draft){ next(); return; }
+    var all = Object.keys(WORDS), word = typed();
+    // (READ after a given B is BREAD. Letters that make no word with the given ones are a word of their own.)
+    if (draft.length > 2 && !found[word] && !close(word, all) && !has(LATER + GOOD, word)) word = draft;
+    var near = close(word, [picked].concat(blanks()));
+    if (near){ pick(near, word + ' is close to this one.'); return; }
     draft = '';
-    if (locked >= ANSWER.length){
-      solve();
-    } else {
-      feedbackEl.textContent = 'Free letter revealed.';
-      renderLetters();
-    }
-  });
+    if (found[word]) say(word + ' is already found.');
+    else if (has(LATER, word)) say(word + ' is in Breakfast too, further along than this piece goes.');
+    else if (close(word, all.filter(function(one){ return !found[one]; }))) say(word + ' is close to a word further out.');
+    else if (has(GOOD, word) || close(word, all)) say(word + ' is a good word, but not in this web.');
+    else { say(word + ' isn’t in this web.'); refuse(); }
+    show();
+  }
 
-  replayBtn.addEventListener('click', function(){
-    solved = false;
-    locked = 0;
-    draft = '';
-    feedbackEl.textContent = '';
+  // A right word needs no Enter, and lands from the end of whatever was typed. What is typed on goes to the next blank.
+  var right = '', went = 0;
+  function arrive(){
+    clearTimeout(busy);
+    busy = 0;
+    went = Date.now();
+    land(right);
+  }
+  // (The S of EGGS, and the Enter a hand adds, still belong to the word that has just gone by itself.)
+  function fresh(){ return !draft && Date.now() - went < 500; }
+
+  function press(key){
+    if (busy) arrive();
+    if (!picked || fresh() && (key === 'S' || key === 'ENTER')) return;
+    if (key === 'ENTER'){ guess(); return; }
+    draft = key === 'BACK' ? draft.slice(0, -1) : (draft + key).slice(-12);
+    show();
+    var all = typed();
+    right = Object.keys(WORDS).filter(function(one){ return !found[one] && all.slice(-one.length) === one; })[0];
+    if (key !== 'BACK' && right) busy = setTimeout(arrive, 160);
+  }
+
+  function begin(){
+    clearTimeout(busy);
+    busy = 0;
+    found = {};
+    given = {};
+    asked = {};
+    said.textContent = '';
+    START.forEach(function(word){ found[word] = true; });
     board.classList.remove('is-solved');
-    titleEl.textContent = 'Try a four-clue blank';
-    countEl.textContent = '4 / 5';
-    setSource('FOAM');
-    renderLetters();
+    Object.keys(nodes).forEach(function(word){ nodes[word].classList.remove('is-landing', 'shake'); });
+    pick('MILK');
+  }
+
+  Object.keys(WORDS).forEach(function(word){
+    nodes[word].addEventListener('click', function(){ if (!busy && !found[word]) pick(word); });
+  });
+  board.querySelectorAll('[data-key]').forEach(function(one){
+    one.addEventListener('click', function(){ press(one.dataset.key); });
+    // (A mouse leaves the focus where it is. A key that has it was reached with Tab, and Enter is that key's.)
+    one.addEventListener('mousedown', function(e){ e.preventDefault(); });
+  });
+  hint.addEventListener('click', function(){
+    if (busy || !picked) return;
+    var word = picked;
+    if (!asked[word]){
+      asked[word] = true;
+      say(WORDS[word][0]);
+      show();
+      return;
+    }
+    given[word] = word.slice(0, (given[word] || '').length + 1);
+    draft = '';
+    if (given[word] === word) land(word);
+    else {
+      say(WORDS[word][0]);
+      said.textContent = given[word].split('').join(' ') + ', ' + (word.length - given[word].length) + ' to go';
+      show();
+    }
+  });
+  document.getElementById('replay-btn').addEventListener('click', function(){
+    begin();
+    nodes.MILK.focus({ preventScroll: true });
   });
 
+  // A keyboard types into the web too, but takes no key that a button or a link has the focus for.
   document.addEventListener('keydown', function(e){
-    if (solved || e.metaKey || e.ctrlKey || e.altKey) return;
-    if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
-    if (e.key === 'Backspace'){
-      if (draft.length > 0){ e.preventDefault(); backspace(); }
-    } else if (e.key === 'Enter'){
-      if (draft.length > 0 || locked > 0){ e.preventDefault(); submit(); }
-    } else if (/^[a-zA-Z]$/.test(e.key)){
-      pushLetter(e.key.toUpperCase());
+    if (e.metaKey || e.ctrlKey || e.altKey || !picked) return;
+    var at = e.target.closest ? e.target.closest('a,button,input,textarea,summary') : null;
+    if (/^[a-zA-Z]$/.test(e.key)){
+      press(e.key.toUpperCase());
+    } else if (e.key === 'Backspace' && draft){
+      e.preventDefault();
+      press('BACK');
+    } else if (e.key === 'Enter' && (draft || fresh()) && (!at || board.contains(at) && !at.dataset.key)){
+      e.preventDefault();
+      press('ENTER');
     }
   });
 
-  renderLetters();
+  begin();
 
   var rail = document.getElementById('poster-rail');
-  var prev = document.getElementById('rail-prev');
-  var next = document.getElementById('rail-next');
   function step(dir){
-    if (!rail) return;
-    var card = rail.querySelector('.poster-item');
-    var dist = card ? card.getBoundingClientRect().width + 20 : 300;
-    rail.scrollBy({ left: dir * dist, behavior: 'smooth' });
+    var one = rail.querySelector('.poster-item');
+    rail.scrollBy({ left: dir * (one.getBoundingClientRect().width + 20) });
   }
-  if (prev) prev.addEventListener('click', function(){ step(-1); });
-  if (next) next.addEventListener('click', function(){ step(1); });
+  document.getElementById('rail-prev').addEventListener('click', function(){ step(-1); });
+  document.getElementById('rail-next').addEventListener('click', function(){ step(1); });
 })();
 </script>
 </body>
