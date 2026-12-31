@@ -1,0 +1,1086 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Today’s word web: a daily word association game online</title>
+<meta name="description" content="Play today’s word association game in your browser. Type a word that goes with the ones beside it, and the next blanks come out. It takes a minute or two, and there’s a new one every day.">
+<meta name="theme-color" content="#e6f3f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b1822" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://stillgrove.dev/wordstrand/today/">
+<meta property="og:site_name" content="Stillgrove">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://stillgrove.dev/wordstrand/today/">
+<meta property="og:title" content="Today’s word web">
+<meta property="og:description" content="A small word association game to play right here. It takes a minute or two, and there’s a new one every day.">
+<meta property="og:image" content="https://stillgrove.dev/wordstrand/today/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="What goes with all three? BUTTER, COFFEE and GLASS are joined to one lit blank of four letters.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Today’s word web">
+<meta name="twitter:description" content="A small word association game to play right here. It takes a minute or two, and there’s a new one every day.">
+<meta name="twitter:image" content="https://stillgrove.dev/wordstrand/today/share.png">
+<link rel="icon" href="/wordstrand/assets/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="/wordstrand/assets/icon-192.png">
+<link rel="preload" href="/wordstrand/assets/ink-vessel.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="/wordstrand/assets/open-sans-semibold.ttf" as="font" type="font/ttf" crossorigin>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "@id": "https://stillgrove.dev/wordstrand/today/#game",
+  "name": "Today’s word web",
+  "url": "https://stillgrove.dev/wordstrand/today/",
+  "description": "A daily word association game to play in the browser: a small piece of the day’s web from Wordstrand.",
+  "applicationCategory": "GameApplication",
+  "applicationSubCategory": "Word game",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "en-US",
+  "image": "https://stillgrove.dev/wordstrand/today/share.png",
+  "isAccessibleForFree": true,
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "isPartOf": { "@id": "https://stillgrove.dev/wordstrand/#app" },
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://stillgrove.dev/#studio",
+    "name": "Stillgrove",
+    "url": "https://stillgrove.dev/"
+  }
+}
+</script>
+<style>
+@font-face{
+  font-family:'Open Sans';font-style:normal;font-weight:400;font-display:swap;
+  src:url('/wordstrand/assets/open-sans-regular.ttf') format('truetype');
+}
+@font-face{
+  font-family:'Open Sans';font-style:normal;font-weight:600;font-display:swap;
+  src:url('/wordstrand/assets/open-sans-semibold.ttf') format('truetype');
+}
+@font-face{
+  font-family:'Ink Vessel';font-style:normal;font-weight:400;font-display:swap;
+  src:url('/wordstrand/assets/ink-vessel.ttf') format('truetype');
+}
+/* The board is the one on /wordstrand/ ("A piece of Breakfast"), here in light as well. */
+:root{
+  color-scheme:light;
+  --field:#e6f3f7;
+  --board:#f5fbfd;
+  --key:#f5fbfd;
+  --band-1:#d7ebf1;
+  --sheet:#d7e9ef;
+  --vessel:#b5d6e0;
+  --vessel-hover:#a3cad6;
+  --strand:#a5cbd7;
+  --solved:#23738a;
+  --on-solved:#ffffff;
+  --selected:#0d5468;
+  --selected-hover:#0a4556;
+  --rim:#4fb9d3;
+  --lit:#1f8aa6;
+  --ink:#0d2a35;
+  --ink-muted:#3f606c;
+  --ink-on-accent:#ffffff;
+  --link:#0d5468;
+  --rule:#bfd9e2;
+  --ease-out:cubic-bezier(0.16, 1, 0.3, 1);
+  --max:1080px;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    color-scheme:dark;
+    --field:#0b1822;
+    --board:#071118;
+    --key:#071118;
+    --band-1:#0e1f2c;
+    --sheet:#132530;
+    --vessel:#1d3b49;
+    --vessel-hover:#25495a;
+    --strand:#1d3b49;
+    --solved:#1f6478;
+    --on-solved:#e9f3f5;
+    --selected:#369eb9;
+    --selected-hover:#4cb3cd;
+    --rim:#d9f3f8;
+    --lit:#4cb3cd;
+    --ink:#e9f3f5;
+    --ink-muted:#9ab7c1;
+    --ink-on-accent:#071922;
+    --link:#4cb3cd;
+    --rule:#1d3644;
+  }
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--field);scrollbar-color:var(--vessel) var(--field)}
+body{
+  background:var(--field);
+  color:var(--ink);
+  font-family:'Open Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+  font-size:1rem;
+  line-height:1.65;
+  min-height:100vh;
+  min-height:100dvh;
+  overflow-x:hidden;
+  overflow-x:clip;
+  -webkit-font-smoothing:antialiased;
+  font-variant-numeric:tabular-nums;
+  -webkit-text-size-adjust:100%;
+}
+::selection{background:var(--selected);color:var(--ink-on-accent)}
+a,button{-webkit-tap-highlight-color:transparent}
+a{color:inherit;text-underline-offset:.24em;text-decoration-thickness:1px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--link);outline-offset:3px}
+[hidden]{display:none!important}
+.skip-link{
+  position:absolute;top:0;left:20px;z-index:20;
+  padding:10px 16px;
+  background:var(--selected);color:var(--ink-on-accent);
+  font-weight:600;border-radius:0 0 12px 12px;
+  transform:translateY(-120%);
+  text-decoration:none;
+}
+.skip-link:focus{transform:none}
+/* (Told to a screen reader alone.) */
+.said{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+.top{
+  width:min(var(--max),calc(100% - 40px));
+  margin:0 auto;
+  padding:18px 0;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+}
+.brand{display:inline-flex;align-items:center;gap:11px;text-decoration:none}
+.brand img{display:block;width:34px;height:34px;border-radius:9px}
+.brand span{font-family:'Ink Vessel',sans-serif;font-size:1.2rem;letter-spacing:.08em;line-height:1}
+.top-link{font-size:.9rem;white-space:nowrap;color:var(--ink-muted);padding:8px 0}
+.top-link:hover{color:var(--ink)}
+
+.play{
+  width:min(var(--max),calc(100% - 40px));
+  margin:0 auto;
+  padding:clamp(4px,2vw,28px) 0 clamp(48px,6vw,84px);
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,520px);
+  grid-template-rows:auto 1fr;
+  grid-template-areas:"ask board" "how board";
+  column-gap:clamp(36px,5vw,72px);
+}
+.ask{grid-area:ask;padding-top:clamp(0px,4vw,52px)}
+.how{grid-area:how;padding-top:22px;color:var(--ink-muted);max-width:44ch}
+.how p + p{margin-top:12px}
+.kicker{font-size:.95rem;font-weight:600;color:var(--ink-muted);margin-bottom:8px}
+h1{
+  font-size:clamp(2rem,3.4vw,2.9rem);
+  font-weight:600;
+  line-height:1.14;
+  letter-spacing:-.025em;
+  text-wrap:balance;
+}
+
+/* The board */
+.board-shell{
+  grid-area:board;
+  position:relative;
+  background:var(--board);
+  border-radius:26px;
+  border:1px solid var(--rule);
+  width:100%;
+  align-self:start;
+}
+.board-bar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  padding:14px 20px 0;
+  font-size:.88rem;
+}
+.board-title{font-weight:600;letter-spacing:-.01em}
+.board-count{color:var(--ink-muted)}
+.turn{
+  display:block;
+  width:calc(100% - 28px);
+  margin:10px 14px 0;
+  min-height:44px;
+  padding:6px 14px;
+  border:0;border-radius:14px;
+  background:var(--vessel);color:var(--ink);
+  font:600 .9rem/1.4 'Open Sans',system-ui,sans-serif;
+  cursor:pointer;
+}
+.turn:hover{background:var(--vessel-hover)}
+.web-stage{
+  position:relative;
+  width:100%;
+  height:330px;
+  -webkit-user-select:none;user-select:none;
+}
+.web-strands{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.strand-path{
+  fill:none;
+  stroke:var(--strand);
+  stroke-width:3.4;
+  stroke-linecap:round;
+  vector-effect:non-scaling-stroke;
+  transition:stroke .5s var(--ease-out), opacity .4s var(--ease-out);
+}
+.strand-path.is-hidden{opacity:0}
+.strand-path.is-found{stroke:var(--solved)}
+.strand-path.active{stroke:var(--lit)}
+.board-shell.is-solved .strand-path{stroke:var(--lit)}
+
+.node{
+  position:absolute;
+  transform:translate(-50%,-50%);
+  height:38px;
+  padding:0 15px;
+  border-radius:999px;
+  border:0;
+  background:var(--vessel);
+  color:var(--ink);
+  font-family:'Ink Vessel',sans-serif;
+  font-size:1rem;
+  letter-spacing:.08em;
+  white-space:nowrap;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+  touch-action:manipulation;
+  transition:background-color .22s var(--ease-out), opacity .4s var(--ease-out);
+}
+/* (A pill is less than 44 px high: what it takes a finger on is larger.) */
+.node::after{content:'';position:absolute;inset:-5px -3px}
+.node:hover{background:var(--vessel-hover)}
+.node.is-hidden{opacity:0;visibility:hidden}
+.node.is-found{background:var(--solved);color:var(--on-solved)}
+.node.is-start{cursor:default}
+.board-shell.is-solved .node{cursor:default}
+.node[aria-pressed="true"]{
+  background:var(--selected);
+  color:var(--ink-on-accent);
+  box-shadow:0 0 0 2.5px var(--rim);
+  z-index:2;
+}
+.node-fill{
+  position:absolute;
+  inset:0;
+  border-radius:inherit;
+  background:var(--lit);
+  clip-path:circle(0% at 0% 50%);
+  pointer-events:none;
+}
+.node.is-landing .node-fill{
+  clip-path:circle(130% at 0% 50%);
+  opacity:0;
+  transition:clip-path .7s var(--ease-out), opacity .6s ease .5s;
+}
+.node-text{position:relative;z-index:1}
+/* A letter not known yet: a dot, and on the picked blank a dash. */
+.node-text i,.dock-word i{
+  display:inline-block;
+  width:5px;height:5px;
+  margin:0 4px;
+  border-radius:3px;
+  background:currentColor;
+  vertical-align:middle;
+}
+.node[aria-pressed="true"] i,.dock-word i{width:11px;height:3px;margin:0 2.5px}
+.node.shake{animation:refuse .34s ease}
+@keyframes refuse{
+  0%,100%{transform:translate(-50%,-50%)}
+  25%{transform:translate(calc(-50% - 5px),-50%)}
+  75%{transform:translate(calc(-50% + 5px),-50%)}
+}
+
+/* Its dock */
+.board-dock{
+  position:relative;
+  z-index:3;
+  background:var(--sheet);
+  border-top:1px solid var(--rule);
+  border-radius:20px 20px 25px 25px;
+  padding:14px 14px 16px;
+  display:grid;
+}
+.dock-top{display:flex;align-items:center;gap:10px;min-height:44px}
+.dock-word{
+  flex-shrink:0;
+  padding:5px 13px;
+  border-radius:999px;
+  background:var(--selected);
+  color:var(--ink-on-accent);
+  font-family:'Ink Vessel',sans-serif;
+  letter-spacing:.08em;
+  line-height:1.4;
+  min-height:32px;
+}
+.dock-with{flex:1;min-width:0;font-size:.84rem;line-height:1.35;color:var(--ink-muted)}
+.src-pill{
+  flex-shrink:0;
+  min-height:44px;
+  padding:0 16px;
+  border-radius:999px;
+  border:0;
+  background:var(--vessel);
+  color:var(--ink);
+  font:600 .88rem 'Open Sans',system-ui,sans-serif;
+  cursor:pointer;
+  touch-action:manipulation;
+  transition:background-color .18s ease;
+}
+.src-pill:hover,.src-pill:active{background:var(--vessel-hover)}
+.dock-line{font-size:.95rem;line-height:1.45;min-height:2.9em;margin:8px 4px 6px}
+
+.mini-keys{display:grid;gap:6px}
+.key-row{display:flex;justify-content:center;gap:5px}
+.key-btn{
+  flex:0 1 calc((100% - 45px) / 10);
+  min-width:0;
+  min-height:44px;
+  padding:0;
+  border:0;
+  border-radius:10px;
+  background:var(--key);
+  color:var(--ink);
+  font-family:'Ink Vessel',sans-serif;
+  font-size:1.05rem;
+  cursor:pointer;
+  touch-action:none;
+  -webkit-user-select:none;user-select:none;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  transition:background-color .15s ease, color .15s ease;
+}
+@media (hover:hover){.key-btn:hover{background:var(--vessel)}}
+.key-btn.is-down{background:var(--selected);color:var(--ink-on-accent);transition:none}
+.key-btn.key-wide{flex:1 1 0;font:600 .84rem 'Open Sans',system-ui,sans-serif}
+.key-btn.key-submit{background:var(--selected);color:var(--ink-on-accent)}
+.key-btn.key-submit:hover,.key-btn.key-submit.is-down{background:var(--selected-hover)}
+
+/* (The end takes the keys' place and their room: the web above it stays where it is.) */
+.play-controls,.solve-card{grid-area:1 / 1;min-width:0}
+.solve-card{visibility:hidden;align-self:center;padding:0 6px}
+.solve-card:focus{outline:none}
+.board-shell.is-solved .play-controls{visibility:hidden}
+.board-shell.is-solved .solve-card{visibility:visible}
+.solve-quote{font-size:1.25rem;font-weight:600;letter-spacing:-.015em;line-height:1.35;margin-bottom:6px}
+.solve-meta{font-size:.94rem;line-height:1.5;color:var(--ink-muted);margin-bottom:14px}
+.solve-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:9px;
+  min-height:48px;
+  padding:0 16px;
+  border-radius:999px;
+  border:0;
+  background:var(--selected);
+  color:var(--ink-on-accent);
+  font:600 .94rem 'Open Sans',system-ui,sans-serif;
+  white-space:nowrap;
+  text-decoration:none;
+  cursor:pointer;
+  touch-action:manipulation;
+  transition:background-color .18s ease;
+}
+.btn:hover{background:var(--selected-hover)}
+.btn svg{flex-shrink:0}
+.solve-actions .btn-share{grid-column:1 / -1}
+.btn-store{background:var(--vessel);color:var(--ink)}
+.btn-store:hover{background:var(--vessel-hover)}
+
+/* Under the board */
+.waves{display:block;width:100%;height:90px;margin-bottom:-1px}
+.waves path{fill:var(--band-1)}
+.about{background:var(--band-1);padding:clamp(20px,3vw,36px) 20px clamp(56px,7vw,88px)}
+.about-inner{width:min(var(--max),100%);margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:36px clamp(36px,5vw,72px)}
+h2{font-size:clamp(1.35rem,2.2vw,1.7rem);font-weight:600;line-height:1.2;letter-spacing:-.02em;text-wrap:balance;margin-bottom:12px}
+.about p{color:var(--ink-muted);max-width:56ch}
+.about p + p{margin-top:12px}
+.about a:not(.btn){color:var(--link)}
+.about-stores{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+
+footer{padding:26px 0 calc(26px + env(safe-area-inset-bottom))}
+.foot-inner{
+  width:min(var(--max),calc(100% - 40px));
+  margin:0 auto;
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;
+  gap:14px 28px;
+  color:var(--ink-muted);
+  font-size:.875rem;
+}
+.foot-inner img{display:block;height:24px;width:auto}
+.foot-links{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px}
+.foot-links a{text-decoration:none;padding:4px 0}
+.foot-links a:hover{color:var(--ink);text-decoration:underline}
+
+@media (max-width:920px){
+  .play{
+    grid-template-columns:minmax(0,1fr);
+    grid-template-rows:none;
+    grid-template-areas:"ask" "board" "how";
+    width:min(540px,calc(100% - 20px));
+    padding-top:0;
+  }
+  .ask{padding:0 6px 14px}
+  .how{padding:22px 6px 0;max-width:none}
+  h1{font-size:clamp(1.24rem,5.5vw,1.9rem);line-height:1.22;min-height:2.44em}
+  .kicker{margin-bottom:2px;font-size:.88rem}
+  .about-inner{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  .top{padding:9px 0 7px}
+  .brand img{width:28px;height:28px;border-radius:8px}
+  .brand span{font-size:1.02rem}
+  .board-bar{padding:10px 16px 0}
+  /* (As high as the screen leaves it over the keys, and never so low that two words touch: .github/today.py lays them out for 338 by 250.) */
+  .web-stage{height:290px;height:clamp(250px,calc(100svh - 470px),350px)}
+  .node{height:34px;padding:0 12px;font-size:.88rem}
+  .node[aria-pressed="true"] i{width:9px;margin:0 2px}
+  .board-dock{padding:10px 8px 12px}
+  .key-row{gap:4px}
+  .key-btn{flex-basis:calc((100% - 36px) / 10)}
+  /* (The words a blank goes with have a line of their own here, or the keys would move from blank to blank.) */
+  .dock-top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 8px}
+  .dock-word{justify-self:start}
+  .dock-with{grid-row:2;grid-column:1 / -1;margin:0 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .dock-line{margin:5px 4px 6px;font-size:.93rem}
+  .btn{padding:0 12px}
+  .waves{height:56px}
+}
+/* (The keys stay in reach where a phone's browser bars leave too little room for all of it.) */
+@media (max-width:380px){.top-link{font-size:.82rem}.brand span{font-size:.92rem}}
+@media (max-width:560px) and (min-height:480px){.board-dock{position:sticky;bottom:0}}
+@media (max-width:560px) and (max-height:740px){
+  .top{padding:5px 0 3px}
+  .kicker{display:none}
+  h1{font-size:clamp(1.2rem,5.3vw,1.34rem)}
+  .ask{padding-bottom:10px}
+  .board-bar{padding-top:7px}
+  .board-dock{padding:7px 8px 10px}
+  .key-btn{min-height:41px}
+  .mini-keys{gap:5px}
+}
+@media (max-width:350px){
+  .node{font-size:.76rem;padding:0 9px}
+  .node-text i{margin:0 3px}
+  .node[aria-pressed="true"] i{width:8px;margin:0 1.5px}
+  .dock-line{min-height:4.35em}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none!important;animation:none!important}
+  .node.is-landing .node-fill{clip-path:none}
+}
+@media (forced-colors:active){
+  .node,.key-btn,.src-pill,.btn,.dock-word{border:1px solid ButtonText}
+  .node[aria-pressed="true"]{outline:3px solid Highlight}
+  .node-text i,.dock-word i{background:CanvasText}
+}
+</style>
+<noscript><style>.board-dock,.board-bar{display:none}</style></noscript>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to today’s web</a>
+
+<header class="top">
+  <a class="brand" href="/wordstrand/"><img src="/wordstrand/assets/icon-192.png" alt="" width="34" height="34"><span>WORDSTRAND</span></a>
+  <a class="top-link" href="/wordstrand/">About the game</a>
+</header>
+
+<main id="main">
+  <div class="play">
+    <div class="ask">
+      <p class="kicker">Today’s word web</p>
+      <h1 id="ask">What goes with what?</h1>
+    </div>
+
+    <div class="board-shell" id="board" role="group" aria-label="Today’s word web">
+      <div class="board-bar">
+        <span class="board-title" id="day"></span>
+        <span class="board-count" id="count"></span>
+      </div>
+      <button class="turn" type="button" id="turn" hidden></button>
+      <div class="web-stage" id="stage">
+        <svg class="web-strands" id="strands" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg>
+        <noscript><p style="padding:40px 24px">The web needs JavaScript to be played. It’s part of <a href="/wordstrand/">Wordstrand</a>, a word association game for Android, iPhone and iPad.</p></noscript>
+      </div>
+
+      <div class="board-dock" id="dock">
+        <p class="said" id="said" role="status"></p>
+        <div class="play-controls" id="controls">
+          <div class="dock-top">
+            <span class="dock-word" id="dock-word" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+            <span class="dock-with" id="dock-with"></span>
+            <button class="src-pill" type="button" id="hint-btn">+ Clue</button>
+          </div>
+          <p class="dock-line" id="dock-line" aria-live="polite">Today’s web is on its way.</p>
+          <div class="mini-keys" id="keys" role="group" aria-label="Letter keys"></div>
+        </div>
+
+        <div class="solve-card" id="solve-card" tabindex="-1">
+          <p class="solve-quote" id="done"></p>
+          <p class="solve-meta" id="rest"></p>
+          <div class="solve-actions">
+            <button class="btn btn-share" type="button" id="share-btn">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7.5 7.5L12 3l4.5 4.5M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>
+              <span id="share-text">Share</span>
+            </button>
+            <a class="btn btn-store" href="https://play.google.com/store/apps/details?id=com.stillgrove.wordstrand&amp;referrer=utm_source%3Dstillgrove.dev%26utm_medium%3Dwebsite%26utm_campaign%3Dtoday">Google Play</a>
+            <a class="btn btn-store" href="https://apps.apple.com/app/id6849203478">App Store</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="how">
+      <p>Pick a blank and type a word that goes with the words beside it. Each one you find brings out the blanks next to it. If one won’t come, try another, or ask for a clue.</p>
+    </div>
+  </div>
+
+  <svg class="waves" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 50C220 22 410 68 690 44C970 20 1210 62 1440 36V90H0Z"/></svg>
+  <section class="about" aria-label="About this page">
+    <div class="about-inner">
+      <div>
+        <h2>A word association game, once a day</h2>
+        <p>The web on this page changes at midnight where you are, and everybody gets the same one. You can play it online for free and you don’t need an account. How far you got is kept in this browser and goes nowhere else.</p>
+        <p>What you share has the question and how it went. It doesn’t give away a word.</p>
+      </div>
+      <div>
+        <h2>It’s a piece of a larger web</h2>
+        <p>Every day <a href="/wordstrand/">Wordstrand</a> has a new web that starts from a question, and this is a corner of it. The whole one is in the game, with a larger one on Sundays. There are 107 more webs in there, about things like breakfast or a dragon with a cold. Seven of them are free, and so are the last seven Dailies.</p>
+        <div class="about-stores">
+          <a class="btn" href="https://play.google.com/store/apps/details?id=com.stillgrove.wordstrand&amp;referrer=utm_source%3Dstillgrove.dev%26utm_medium%3Dwebsite%26utm_campaign%3Dtoday">Get it on Google Play</a>
+          <a class="btn" href="https://apps.apple.com/app/id6849203478">Download on the App Store</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="foot-inner">
+    <a href="/" aria-label="Stillgrove">
+      <picture>
+        <source srcset="/brand/stillgrove-horizontal-on-dark.svg" media="(prefers-color-scheme: dark)">
+        <img src="/brand/stillgrove-horizontal-on-light.svg" alt="Stillgrove" width="96" height="24">
+      </picture>
+    </a>
+    <div class="foot-links">
+      <a href="/wordstrand/">Wordstrand</a>
+      <a href="/wordstrand/privacy/">Privacy</a>
+      <a href="mailto:support@stillgrove.dev">support@stillgrove.dev</a>
+      <span>&copy; Stillgrove</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  'use strict';
+  // The page asks for one file, the visitor's own day (.github/today.py writes them), and sends nothing. What was found
+  // that day is kept in localStorage under one name, and the next day takes its place.
+  var LINK = 'https://stillgrove.dev/wordstrand/today/';
+  var KEPT = 'wordstrand-today';
+  var FIRST = '2027-01-01';
+  // When the days run out their whole weeks come again, as in the game: a Sunday is a Sunday's web.
+  var MONDAY = '2027-01-04', WEEKS = 12;
+  var ANY = 'Type any word you think belongs here.';
+
+  function $(id){ return document.getElementById(id); }
+  var board = $('board'), stage = $('stage'), svg = $('strands'), line = $('dock-line'), said = $('said');
+  var hint = $('hint-btn'), dockWord = $('dock-word'), dockWith = $('dock-with'), card = $('solve-card'), turn = $('turn');
+  var enter;
+
+  // ---- Days ----
+  function two(n){ return (n < 10 ? '0' : '') + n; }
+  function today(){ var d = new Date(); return d.getFullYear() + '-' + two(d.getMonth() + 1) + '-' + two(d.getDate()); }
+  function utc(day){ var p = day.split('-'); return Date.UTC(+p[0], p[1] - 1, +p[2]); }
+  function later(day, by){ return new Date(utc(day) + by * 864e5).toISOString().slice(0, 10); }
+  function called(day, week){
+    var how = { month: 'long', day: 'numeric', timeZone: 'UTC' };
+    if (week) how.weekday = 'long';
+    return new Date(utc(day)).toLocaleDateString('en-US', how);
+  }
+  function again(day){
+    var since = Math.round((utc(day) - utc(MONDAY)) / 864e5), all = WEEKS * 7;
+    return later(MONDAY, ((since % all) + all) % all);
+  }
+
+  // The file is XORed with its date and in base64, so that nobody reads an answer by accident. It is no secret.
+  function opened(file, day){
+    var key = day.replace(/-/g, ''), raw = atob(file.web), out = new Uint8Array(raw.length);
+    for (var i = 0; i < raw.length; i++) out[i] = raw.charCodeAt(i) ^ key.charCodeAt(i % 8);
+    return JSON.parse(new TextDecoder().decode(out));
+  }
+  function get(day){
+    return fetch('days/' + day + '.json').then(function(reply){
+      if (reply.status === 404) return null;
+      if (!reply.ok) throw new Error(reply.status);
+      return reply.json().then(function(file){ return opened(file, day); });
+    });
+  }
+
+  // ---- The web ----
+  var web, on, words, order, starts, nodes = {}, strands = [], lists;
+  var found, asked, given, picked = '', draft = '', busy = 0, right = '', went = 0, last = 0, coming = '';
+
+  function set(text){ var out = Object.create(null); (text || '').split(' ').forEach(function(one){ if (one) out[one] = true; }); return out; }
+  // A word with its S on or off, for the lists that hold one of the two.
+  function has(list, word){
+    return !!(list[word] || word.length > 3 && (list[word + 'S'] || list[word.replace(/S$/, '')] || list[word.replace(/ES$/, '')] || list[word.replace(/IES$/, 'Y')]));
+  }
+  function beside(word){
+    var out = [];
+    strands.forEach(function(one){ if (one.a === word) out.push(one.b); else if (one.b === word) out.push(one.a); });
+    return out;
+  }
+  function held(word){ return beside(word).filter(function(one){ return found[one]; }); }
+  function open(word){ return !found[word] && held(word).length > 0; }
+  function blanks(){ return order.filter(open); }
+  function left(){ return order.filter(function(one){ return !found[one]; }); }
+  function to_find(){ return order.length - web.starts; }
+  // The word a guess lands: itself, its plural, or one that means the same.
+  function lands(guess){ return order.filter(function(one){ return one === guess || words[one].lands[guess]; })[0] || ''; }
+  function close(guess, to){ return to.filter(function(one){ return has(words[one].close, guess); })[0] || ''; }
+  function known(guess){
+    return !!(lands(guess) || close(guess, order) || lists.later[guess] || has(lists.good, guess) || web.answers[guess]);
+  }
+  // Whether some longer guess the web has an answer to begins with these letters.
+  function goes_on(letters){
+    function any(list){ for (var one in list) if (one.length > letters.length && one.indexOf(letters) === 0) return true; return false; }
+    return any(lists.later) || left().some(function(one){
+      return one.length > letters.length && one.indexOf(letters) === 0 || any(words[one].close) || any(words[one].lands);
+    });
+  }
+  // One letter wrong, missing, too many, or two that changed places, in a word of five or more.
+  function slip(word, guess){
+    if (Math.min(word.length, guess.length) < 5 || Math.abs(word.length - guess.length) > 1) return false;
+    var at = 0;
+    while (at < word.length && word[at] === guess[at]) at++;
+    return word.slice(at + 1) === guess.slice(at + 1) || word.slice(at + 1) === guess.slice(at) || word.slice(at) === guess.slice(at + 1)
+      || word[at] === guess[at + 1] && word[at + 1] === guess[at] && word.slice(at + 2) === guess.slice(at + 2);
+  }
+
+  // What stands on the picked blank: the letters given, and after them the ones typed (or the typed ones alone, once they begin the same).
+  function typed(){
+    var first = given[picked] || '';
+    if (!draft) return first;
+    return draft.indexOf(first) === 0 || first.indexOf(draft) === 0 ? (draft.length > first.length ? draft : first) : first + draft;
+  }
+  function fill(where, letters, length){
+    where.textContent = letters;
+    for (var i = letters.length; i < length; i++) where.appendChild(document.createElement('i'));
+  }
+  function and(list){ return list.length < 2 ? list.join('') : list.slice(0, -1).join(', ') + ' and ' + list[list.length - 1]; }
+  function many(n, one){ return n + ' ' + one + (n === 1 ? '' : 's'); }
+
+  function show(){
+    var done = Object.keys(found).length - web.starts;
+    $('count').textContent = done + ' of ' + many(to_find(), 'word');
+    order.forEach(function(word){
+      var one = nodes[word], text = one.querySelector('.node-text'), is = word === picked;
+      one.classList.toggle('is-found', !!found[word]);
+      one.classList.toggle('is-hidden', !(found[word] || open(word)));
+      if (found[word]){
+        text.textContent = word;
+        one.removeAttribute('aria-pressed');
+        one.setAttribute('aria-label', word + (starts[word] ? ', given' : ', found'));
+        one.tabIndex = -1;
+      } else {
+        var letters = is ? typed() : (given[word] || '');
+        fill(text, letters, word.length);
+        one.setAttribute('aria-pressed', is ? 'true' : 'false');
+        one.setAttribute('aria-label', 'Blank of ' + word.length + ' letters' + (letters ? ', ' + letters.split('').join(' ') : '') + ', goes with ' + and(held(word)));
+        one.tabIndex = 0;
+      }
+    });
+    // (A long guess on a blank near the edge moves in, so that all of it can be read.)
+    order.forEach(function(word){
+      var one = nodes[word];
+      one.style.marginLeft = '';
+      if (word !== picked) return;
+      var half = one.offsetWidth / 2 + 4, at = one.offsetLeft;
+      one.style.marginLeft = Math.max(half - at, Math.min(0, stage.clientWidth - half - at)) + 'px';
+    });
+    strands.forEach(function(one){
+      one.path.classList.toggle('is-hidden', !(found[one.a] || open(one.a)) || !(found[one.b] || open(one.b)));
+      one.path.classList.toggle('is-found', !!(found[one.a] && found[one.b]));
+      one.path.classList.toggle('active', one.a === picked || one.b === picked);
+    });
+    if (picked){
+      fill(dockWord, typed(), picked.length);
+      dockWith.textContent = 'goes with ' + held(picked).join(', ');
+      hint.textContent = asked[picked] ? '+ Letter' : '+ Clue';
+    }
+    enter.textContent = draft ? 'Enter' : 'Next';
+  }
+  // (On a low screen the keys stand over the foot of the web: the picked blank comes out from under them.)
+  function reveal(){
+    var under = picked ? nodes[picked].getBoundingClientRect().bottom + 8 - $('dock').getBoundingClientRect().top
+      : Math.min(board.getBoundingClientRect().bottom + 8 - innerHeight, stage.getBoundingClientRect().top);
+    if (under > 0) window.scrollBy({ top: under, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' });
+  }
+  function say(text){ line.textContent = text; }
+  function clue(word){ return words[word].clue; }
+
+  function pick(word, text){
+    picked = word;
+    draft = '';
+    say(text || (asked[word] ? clue(word) : ANY));
+    show();
+    reveal();
+  }
+  function next(){
+    var all = blanks();
+    pick(all[(all.indexOf(picked) + 1) % all.length]);
+  }
+  // Where one goes on: beside the word just found, and there where most is known.
+  function onward(from){
+    var near = from ? beside(from) : [];
+    return blanks().sort(function(a, b){
+      return (near.indexOf(b) >= 0) - (near.indexOf(a) >= 0) || held(b).length - held(a).length || order.indexOf(a) - order.indexOf(b);
+    })[0] || '';
+  }
+
+  function land(word){
+    var elsewhere = word !== picked, one = nodes[word], new_ = !asked[word];
+    found[word] = true;
+    draft = '';
+    one.classList.remove('is-landing');
+    void one.offsetWidth;
+    one.classList.add('is-landing');
+    if (!left().length){ keep(); finish(true); return; }
+    if (!elsewhere || !picked) picked = onward(word);
+    // (Its clue is worth reading, now that it gives nothing away. In a riddle a word that would do as well has an answer of its own.)
+    var also = web.goal === 'name' && words[word].reply && !found[web.target] ? words[word].reply : '';
+    if (also) say(word + '. ' + also);
+    else if (elsewhere && asked[picked]) say(word + ' goes there. ' + clue(picked));
+    else say((elsewhere ? word + ' goes there. ' : 'Yes, ' + word + '. ') + (new_ ? clue(word) : 'And this one?'));
+    show();
+    said.textContent = (order.length - left().length - web.starts) + ' of ' + to_find() + ' found. The next blank has ' + picked.length + ' letters and goes with ' + and(held(picked)) + '.';
+    reveal();
+    keep();
+  }
+
+  function refuse(){
+    var one = nodes[picked];
+    one.classList.remove('shake');
+    void one.offsetWidth;
+    one.classList.add('shake');
+  }
+
+  function guess(){
+    if (!draft){ next(); return; }
+    var word = typed();
+    // (READ after a given B is BREAD. Letters that make no word with the given ones are a word of their own.)
+    if (draft.length > 2 && !known(word) && known(draft)) word = draft;
+    var own = lands(word), reply = web.answers[word] || '';
+    if (own && !found[own]){ land(own); return; }
+    if (own){
+      draft = '';
+      say(own === word ? word + ' is already found.' : word + ' counts as ' + own + ', and that’s already found.');
+      show();
+      return;
+    }
+    var near = close(word, [picked].concat(blanks()));
+    if (near){ pick(near, reply ? word + '? ' + reply + ' Close to this one.' : word + ' is close to this one.'); return; }
+    if (!known(word)){
+      var meant = left().filter(function(one){ return slip(one, word); });
+      if (meant.length === 1 && !lists.near[word]){ land(meant[0]); return; }
+    }
+    draft = '';
+    if (reply) say(word + '? ' + reply);
+    else if (lists.later[word]) say(word + ' is in the web too, further along than this piece goes.');
+    else if (close(word, left())) say(word + ' is close to a word further out.');
+    else if (known(word)) say(word + ' is a good word, but not in this web.');
+    else { say(word + ' isn’t in this web.'); refuse(); }
+    show();
+  }
+
+  // A right word needs no Enter, and lands from the end of whatever was typed. What is typed on goes to the next blank.
+  function arrive(){
+    clearTimeout(busy);
+    busy = 0;
+    went = Date.now();
+    land(right);
+  }
+  // (The S of EGGS, typed straight on, and the Enter a hand adds still belong to the word that has just gone by itself.)
+  function fresh(){ return !draft && Date.now() - went < 700; }
+
+  function press(key){
+    if (!web || !picked) return;
+    var gap = Date.now() - last;
+    last = Date.now();
+    if (busy){
+      var more = typed() + key;
+      if (key.length === 1 && lands(more) === right) return;
+      if (key === 'BACK' || key.length === 1 && goes_on(more.slice(0, -1)) && (known(more) || goes_on(more))){ clearTimeout(busy); busy = 0; }
+      else arrive();
+    }
+    if (!picked || fresh() && (key === 'S' && gap < 400 || key === 'ENTER')) return;
+    if (key === 'ENTER'){ guess(); return; }
+    draft = key === 'BACK' ? draft.slice(0, -1) : (draft + key).slice(-12);
+    show();
+    if (key === 'BACK') return;
+    var all = typed(), own = lands(all) || lands(draft);
+    right = own && !found[own] ? own : '';
+    // (DOWNHILL is no HILL: a word the web knows is not taken for the end of it.)
+    if (!own && !known(all) && !known(draft)) right = left().filter(function(one){ return all.slice(-one.length) === one; })[0] || '';
+    if (!right) return;
+    var spelled = all.slice(-right.length) === right;
+    busy = setTimeout(arrive, spelled && (right === picked || !goes_on(all)) ? 160 : 700);
+  }
+
+  function help(){
+    if (busy || !picked) return;
+    var word = picked;
+    if (!asked[word]){
+      asked[word] = true;
+      say(clue(word));
+      show();
+      keep();
+      return;
+    }
+    given[word] = word.slice(0, (given[word] || '').length + 1);
+    draft = '';
+    if (given[word] === word) land(word);
+    else {
+      say(clue(word));
+      said.textContent = given[word].split('').join(' ') + ', ' + (word.length - given[word].length) + ' to go';
+      show();
+      keep();
+    }
+  }
+
+  // ---- The end ----
+  function helped(){
+    var clues = Object.keys(asked).length, letters = 0;
+    for (var word in given) letters += given[word].length;
+    if (!clues) return 'without a clue';
+    return 'with ' + many(clues, 'clue') + (letters ? ' and ' + many(letters, 'letter') : '');
+  }
+  function result(){ return web.ask + '\nI found all ' + to_find() + ' words ' + helped() + '.\n' + LINK; }
+  function finish(now){
+    picked = '';
+    show();
+    board.classList.add('is-solved');
+    $('controls').inert = true;
+    card.inert = false;
+    $('done').textContent = 'All ' + to_find() + ' words, ' + helped() + '.';
+    var size = ' It has ' + web.all + ' words to find, and these were ' + to_find() + ' of them.', more = ' There’s another piece here tomorrow.';
+    $('rest').textContent = on > today() ? 'The rest of this web is in the game on ' + called(on) + '.' + size
+      : web.day === on ? 'The rest of today’s web is in the game.' + size + more
+      : 'Today’s own web is in the game.' + more;
+    reveal();
+    if (!now) return;
+    said.textContent = 'All ' + to_find() + ' words found.';
+    if (board.contains(document.activeElement) || document.activeElement === document.body) card.focus({ preventScroll: true });
+  }
+
+  var button = $('share-btn'), back = 0;
+  function told(text, aloud){
+    $('share-text').textContent = text;
+    said.textContent = aloud;
+    clearTimeout(back);
+    back = setTimeout(function(){ $('share-text').textContent = 'Share'; }, 3000);
+  }
+  function copy(text){
+    function by_hand(){
+      var area = document.createElement('textarea');
+      area.value = text;
+      area.setAttribute('readonly', '');
+      area.style.cssText = 'position:fixed;top:0;opacity:0';
+      document.body.appendChild(area);
+      area.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) {}
+      area.remove();
+      button.focus({ preventScroll: true });
+      if (ok) done(); else told('Couldn’t copy it', 'It couldn’t be copied.');
+    }
+    function done(){ told('Copied. Now paste it', 'Copied.'); }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, by_hand);
+    else by_hand();
+  }
+  button.addEventListener('click', function(){
+    var text = result();
+    if (!navigator.share){ copy(text); return; }
+    navigator.share({ text: text }).catch(function(why){ if (!why || why.name !== 'AbortError') copy(text); });
+  });
+
+  // ---- What is kept ----
+  function keep(){
+    try {
+      localStorage.setItem(KEPT, JSON.stringify({ day: on, web: web.day, found: Object.keys(found), asked: Object.keys(asked), given: given }));
+    } catch (e) {}
+  }
+  function kept(){
+    var had = null;
+    try { had = JSON.parse(localStorage.getItem(KEPT)); } catch (e) {}
+    return had && had.day === on && had.web === web.day && Array.isArray(had.found) && Array.isArray(had.asked) && had.given ? had : { found: [], asked: [], given: {} };
+  }
+
+  function begin(day, made){
+    clearTimeout(busy);
+    busy = 0;
+    web = made;
+    on = day;
+    words = {};
+    nodes = {};
+    strands = [];
+    starts = {};
+    found = {};
+    asked = {};
+    given = {};
+    coming = '';
+    turn.hidden = true;
+    lists = { later: set(web.later), good: set(web.good), near: set(web.near) };
+    order = web.words.map(function(one){ return one[0]; });
+    stage.querySelectorAll('.node').forEach(function(one){ one.remove(); });
+    svg.textContent = '';
+    web.words.forEach(function(one, i){
+      var word = one[0], node = document.createElement('button');
+      words[word] = { clue: one[1], lands: set(one[4]), close: set(one[5]), reply: one[6] };
+      node.type = 'button';
+      node.className = 'node is-hidden';
+      node.style.left = one[2] + '%';
+      node.style.top = one[3] + '%';
+      node.innerHTML = '<span class="node-fill" aria-hidden="true"></span><span class="node-text"></span>';
+      node.addEventListener('click', function(){
+        if (busy || !picked || starts[word]) return;
+        // (A found one says its clue again.)
+        if (found[word]) say(word + '. ' + clue(word)); else pick(word);
+      });
+      if (i < web.starts){
+        starts[word] = found[word] = true;
+        node.classList.add('is-start');
+      }
+      nodes[word] = node;
+    });
+    web.links.forEach(function(one){
+      var a = web.words[one[0]], b = web.words[one[1]], path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+      // (Hidden from the start, or the ones further along would show for a moment.)
+      path.setAttribute('class', 'strand-path is-hidden');
+      path.setAttribute('d', 'M' + a[2] + ' ' + a[3] + 'Q' + one[2] + ' ' + one[3] + ' ' + b[2] + ' ' + b[3]);
+      svg.appendChild(path);
+      strands.push({ a: a[0], b: b[0], path: path });
+    });
+    // (From the top to the bottom, as one goes through them with Tab.)
+    order.slice().sort(function(a, b){ return parseFloat(nodes[a].style.top) - parseFloat(nodes[b].style.top); })
+      .forEach(function(word){ stage.appendChild(nodes[word]); });
+
+    var had = kept();
+    had.found.forEach(function(word){ if (words[word]) found[word] = true; });
+    had.asked.forEach(function(word){ if (words[word]) asked[word] = true; });
+    for (var word in had.given) if (words[word]) given[word] = word.slice(0, String(had.given[word]).length);
+
+    $('ask').textContent = web.ask;
+    $('day').textContent = (day > today() ? 'For ' : '') + called(day, true);
+    board.classList.remove('is-solved');
+    $('controls').inert = false;
+    card.inert = true;
+    said.textContent = '';
+    if (!left().length) finish(false);
+    else pick(onward(''));
+  }
+
+  function load(day){
+    get(day).then(function(made){
+      return made || get(again(day));
+    }).then(function(made){
+      if (!made) throw new Error('no web');
+      begin(day, made);
+    }).catch(function(){
+      say('Today’s web didn’t come through. Check your connection and try again.');
+      $('day').textContent = called(day, true);
+      turn.textContent = 'Try again';
+      turn.hidden = false;
+      coming = day;
+    });
+  }
+  function due(){ var now = today(); return now < FIRST ? FIRST : now; }
+  // Past midnight there is another web. Whoever is still at this one, or has just finished it, says when.
+  function look(){
+    var day = due();
+    if (!web || day === on){ if (web) $('day').textContent = (day > today() ? 'For ' : '') + called(day, true); return; }
+    if (Object.keys(found).length === web.starts && !Object.keys(asked).length && !draft){ load(day); return; }
+    coming = day;
+    turn.textContent = 'There’s a new web for ' + called(day) + '. Play it';
+    turn.hidden = false;
+  }
+  function wait(){
+    var now = new Date(), then = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, 0, 0, 1);
+    setTimeout(function(){ look(); wait(); }, then - now);
+  }
+  turn.addEventListener('click', function(){
+    var day = coming || due();
+    turn.hidden = true;
+    say('Today’s web is on its way.');
+    load(day);
+  });
+  document.addEventListener('visibilitychange', function(){ if (!document.hidden) look(); });
+  window.addEventListener('pageshow', look);
+
+  // ---- Keys ----
+  ['QWERTYUIOP', 'ASDFGHJKL', '<ZXCVBNM>'].forEach(function(row){
+    var one = document.createElement('div');
+    one.className = 'key-row';
+    row.split('').forEach(function(letter){
+      var key = document.createElement('button'), name = letter === '<' ? 'BACK' : letter === '>' ? 'ENTER' : letter, down = 0;
+      key.type = 'button';
+      key.className = 'key-btn' + (name.length > 1 ? ' key-wide' : '') + (name === 'ENTER' ? ' key-submit' : '');
+      if (name === 'BACK'){
+        key.setAttribute('aria-label', 'Erase');
+        key.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 5H9l-7 7 7 7h12a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1z"/><path d="M17 9l-6 6M11 9l6 6"/></svg>';
+      } else key.textContent = name === 'ENTER' ? 'Next' : letter;
+      if (name === 'ENTER') enter = key;
+      // A finger types as it comes down: with two thumbs the second is often down before the first is up, and then a click
+      // is lost. A click without a finger is a keyboard's or a screen reader's.
+      key.addEventListener('pointerdown', function(e){
+        if (e.button) return;
+        down = Date.now();
+        key.classList.add('is-down');
+        press(name);
+      });
+      ['pointerup', 'pointercancel', 'pointerleave'].forEach(function(gone){
+        key.addEventListener(gone, function(){ key.classList.remove('is-down'); });
+      });
+      key.addEventListener('click', function(){ if (Date.now() - down > 1e4) press(name); down = 0; });
+      // (A mouse leaves the focus where it is. A key that has it was reached with Tab, and Enter is that key's.)
+      key.addEventListener('mousedown', function(e){ e.preventDefault(); });
+      one.appendChild(key);
+    });
+    $('keys').appendChild(one);
+  });
+  hint.addEventListener('click', help);
+  card.inert = true;
+
+  // A keyboard types into the web too, but takes no key that a button or a link has the focus for.
+  document.addEventListener('keydown', function(e){
+    if (e.metaKey || e.ctrlKey || e.altKey || !picked) return;
+    var at = e.target.closest ? e.target.closest('a,button') : null;
+    if (/^[a-zA-Z]$/.test(e.key)){
+      press(e.key.toUpperCase());
+    } else if (e.key === 'Backspace' && draft){
+      e.preventDefault();
+      press('BACK');
+    } else if (e.key === 'Enter' && (!at || (draft || fresh()) && board.contains(at) && !$('keys').contains(at) && at !== turn)){
+      e.preventDefault();
+      press('ENTER');
+    }
+  });
+
+  load(due());
+  wait();
+})();
+</script>
+</body>
+</html>
