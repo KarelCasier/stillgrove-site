@@ -25,7 +25,7 @@
 <body>
 <main>
 <h1>Wordstrand privacy policy</h1>
-<p class="quiet">Last updated December 28, 2026. The page lives at <a href="https://stillgrove.dev/wordstrand/privacy/">stillgrove.dev/wordstrand/privacy/</a>.</p>
+<p class="quiet">Last updated January 1, 2027. The page lives at <a href="https://stillgrove.dev/wordstrand/privacy/">stillgrove.dev/wordstrand/privacy/</a>.</p>
 <p>If your game has webs, you have version 2, and this page is about that version. Where something is new in version 2.1, the page says so. On an iPhone or iPad, also read <a href="#apple">what is different there</a>. If your game has worlds with levels, you have version 1.1. It has its own parts near the end: <a href="#older-apple">version 1.1 on iPhone and iPad</a> and <a href="#older">version 1.1 on Android</a>.</p>
 
 <div class="short">
@@ -33,7 +33,7 @@
 <ul>
 <li>Wordstrand keeps your progress on your device. Starting in version 2.1, it also keeps a copy in your own account if you're signed in to <a href="#icloud">iCloud on iPhone or iPad</a> or <a href="#sync">Google Play Games on Android</a>. Sync is <strong>on by default</strong>. You can turn it off in Settings on each device.</li>
 <li>Your settings stay on your phone or tablet, and in your own backup if that is on. There are no ads and there is no Wordstrand account.</li>
-<li>To find bugs and make the game better, Wordstrand sends <strong>play statistics</strong> (to GameAnalytics) and <strong>crash reports</strong> (to Sentry). Both are <strong>on by default</strong> when you install the game. You can turn either one off in Settings. <a href="#privacy-choices">What happens to them when you update</a>.</li>
+<li>To find bugs and make the game better, Wordstrand sends <strong>play statistics</strong> (to GameAnalytics and, from version 2.2 on Android, to PostHog) and <strong>crash reports</strong> (to Sentry). Both are <strong>on by default</strong> when you install the game. You can turn either one off in Settings. <a href="#privacy-choices">What happens to them when you update</a>.</li>
 <li>Play statistics include some of the words you type: wrong ones, nearly right ones, and good ones that just aren't in that puzzle. (The game calls its puzzles webs, and each day's new one the Daily.)</li>
 <li>Wordstrand Complete is bought from Google Play or the App Store. They handle the payment, and we never see your card. They tell a service of ours about purchases and refunds, and it keeps a record.</li>
 </ul>
@@ -63,7 +63,7 @@
 <p><strong>Play statistics</strong> and <strong>Crash reports</strong> each have a switch in Settings, under Help, More. When you install the game, both are on. When you update from version 1.1 to 2.0, both are off, whatever you had chosen in 1.1, and neither sends anything until you turn it on. They also stay off when you then update to a later version. When you update from version 1.1 straight to version 2.1 or later, the game keeps your previous choices. If it cannot read a choice safely, that switch starts off. You can change them at any time.</p>
 
 <h2 id="gameplay-analytics">Play statistics</h2>
-<p>Wordstrand sends statistics to <a href="https://www.gameanalytics.com/trust/privacy-notice">GameAnalytics</a>, so that we can see where players get stuck, how many come back, what they use, how many buy Complete, and how well the game runs. It does this only while <strong>Play statistics</strong> is on.</p>
+<p>Wordstrand sends statistics to <a href="https://www.gameanalytics.com/trust/privacy-notice">GameAnalytics</a> and, from version 2.2 on Android, also to <a href="https://posthog.com/privacy">PostHog</a>, so that we can see where players get stuck, how many come back, what they use, how many buy Complete, and how well the game runs. It does this only while <strong>Play statistics</strong> is on. PostHog keeps them on servers in the European Union.</p>
 <p>What is sent:</p>
 <ul>
 <li>Which webs and Dailies you open, leave or finish, which of their words you find, and how long that takes.</li>
@@ -75,11 +75,11 @@
 <li>Whether you used the share, rate, bug report, reminder or widget buttons, whether the widget or a shortcut opened a web, and whether you allowed notifications for the reminder.</li>
 <li>How fast the game started and ran, how much memory it used, how many errors it met and whether saving failed.</li>
 <li>A random ID for this installation, another ID for each time you play, the time, the game's version and signature (a code that shows who made this copy of the game), your phone's model and system, whether it is a phone or a tablet, whether it is rooted (its system opened up by the owner), the type of network and how long you played.</li>
-<li>On Android, Google's App Set ID when Google Play gives one. It is the same for all apps of one developer on a phone, and it is not for ads.</li>
+<li>On Android, Google's App Set ID when Google Play gives one. It is the same for all apps of one developer on a phone, and it is not for ads. Only GameAnalytics gets it.</li>
 </ul>
-<p>GameAnalytics does not get your name, your email address, your advertising ID, your saved progress, pictures of your screen or your payment details. On Android, collecting the advertising ID is switched off. An iPhone or iPad gives it only to apps that ask to track you, and Wordstrand never asks.</p>
-<p>Like any service on the internet, GameAnalytics sees your IP address and may work out your country from it. The random ID is not your name, but it does tie the statistics of one installation together.</p>
-<p>Statistics collected while you're offline wait on your phone and are sent later. Turning them off stops new ones at once. It can't call back what was already sent, and what was still waiting stays on the phone. If you turn statistics on again, that may still be sent. GameAnalytics keeps data as described in its <a href="https://docs.gameanalytics.com/event-tracking-and-integrations/data-retention-and-limits/data-retention-practices/">retention practices</a>. We keep no copy of our own.</p>
+<p>Neither of them gets your name, your email address, your advertising ID, your saved progress, pictures of your screen or your payment details. On Android, collecting the advertising ID is switched off. An iPhone or iPad gives it only to apps that ask to track you, and Wordstrand never asks.</p>
+<p>Like any service on the internet, both see your IP address. GameAnalytics may work out your country from it. The game asks PostHog not to look up where you are. The random ID is not your name, but it does tie the statistics of one installation together. Each of the two has a random ID of its own.</p>
+<p>Statistics collected while you're offline wait on your phone and are sent later. Turning them off stops new ones at once. It can't call back what was already sent, and what was still waiting for GameAnalytics stays on the phone. If you turn statistics on again, that may still be sent. What was waiting for PostHog is deleted, together with its random ID. GameAnalytics keeps data as described in its <a href="https://docs.gameanalytics.com/event-tracking-and-integrations/data-retention-and-limits/data-retention-practices/">retention practices</a>. PostHog keeps it for a year. We keep no copy of our own.</p>
 
 <h2 id="diagnostics">Crash reports</h2>
 <p>When Wordstrand crashes, meets an error or stops responding, it sends a technical report to <a href="https://sentry.io/privacy/">Sentry</a>, so that we can fix it. It does this only while <strong>Crash reports</strong> is on. Turning it off also clears reports still waiting on the phone.</p>
